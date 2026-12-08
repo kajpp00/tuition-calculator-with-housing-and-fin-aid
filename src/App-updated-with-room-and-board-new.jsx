@@ -565,6 +565,9 @@ export default function TuitionCalculator() {
             housingType={housing}
             onCampusHousingCost={breakdown.residenceHall + breakdown.mealPlan}
             tuitionFeeCost={breakdown.tuition.total}
+            level={level}
+            hours={hours}
+            residency={residency}
           />
         </div>
       )}

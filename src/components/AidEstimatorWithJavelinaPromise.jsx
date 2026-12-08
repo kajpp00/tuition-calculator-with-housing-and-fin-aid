@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Tooltip from "../Tooltip";
 
 // Props: totalDirectCost (number), housingType ('dorm', 'off campus', 'home'), onCampusHousingCost (number), tuitionFeeCost (number)
@@ -7,6 +7,9 @@ const AidEstimator = ({
     housingType,
     onCampusHousingCost,
     tuitionFeeCost,
+    level,
+    hours,
+    residency
 }) => {
     // Gift aid and loan fields
     const [scholarships, setScholarships] = useState('');
@@ -59,6 +62,12 @@ const AidEstimator = ({
     const handleBlur = (setter, val) => {
         if (val === '' || isNaN(Number(val))) setter('0');
     };
+
+    useEffect(() => {
+        if (level !== "undergraduate" || hours < 12 || residency !== "resident") {
+            setJavelinaPromise(false);
+        }
+    }, [level, hours, residency]);
 
     return (
         <div className="aid-estimator-wrapper">
@@ -159,6 +168,9 @@ const AidEstimator = ({
                             checked={javelinaPromise}
                             onChange={e => setJavelinaPromise(e.target.checked)}
                             style={{ marginLeft: '1em' }}
+                            disabled={
+                                level !== "undergraduate" || hours < 12 || residency !== "resident"
+                            }
                         />
                     </label>
                 </div>
