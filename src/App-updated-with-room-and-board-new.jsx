@@ -295,11 +295,11 @@ export default function TuitionCalculator() {
 
   const availableSuites = selectedHallData
     ? ["2 suite", "4 suite"].filter(
-        (suite) =>
-          selectedHallData[suite] &&
-          selectedHallData[suite].toLowerCase() !== "not available" &&
-          parseCurrency(selectedHallData[suite]) > 0
-      )
+      (suite) =>
+        selectedHallData[suite] &&
+        selectedHallData[suite].toLowerCase() !== "not available" &&
+        parseCurrency(selectedHallData[suite]) > 0
+    )
     : [];
 
   return (
@@ -491,27 +491,30 @@ export default function TuitionCalculator() {
 
               {housing === "dorm" && (
                 <>
-                <ul>
-                  <li>
-                    <span>
-                      Residence Hall - {selectedHall} (
-                      {selectedSuite === "2 suite" ? "2 Suite" : "4 Suite"})
-                    </span>
-                    <span>
-                      ${removeDecimalAndFormat(breakdown.residenceHall)}
-                    </span>
-                  </li>
-
-                  {selectedMeal !== "none" && (
+                  <ul>
                     <li>
-                      <span>Meal Plan - {selectedMeal}</span>
                       <span>
-                        ${removeDecimalAndFormat(breakdown.mealPlan)}
+                        Residence Hall - {selectedHall} (
+                        {selectedSuite === "2 suite" ? "2 Suite" : "4 Suite"})
+                      </span>
+                      <span>
+                        ${removeDecimalAndFormat(breakdown.residenceHall)}
                       </span>
                     </li>
-                  )}
-                </ul>
-                <p>Housing Total: ${removeDecimalAndFormat(breakdown.residenceHall + breakdown.mealPlan)}</p>
+
+                    {selectedMeal !== "none" && (
+                      <li>
+                        <span>Meal Plan - {selectedMeal}</span>
+                        <span>
+                          ${removeDecimalAndFormat(breakdown.mealPlan)}
+                        </span>
+                      </li>
+                    )}
+                  <li className="subtotals">
+                    <span>Housing Total:</span>
+                    <span>${removeDecimalAndFormat(breakdown.residenceHall + breakdown.mealPlan)}</span>
+                  </li>
+                  </ul>
                 </>
               )}
 
@@ -557,12 +560,12 @@ export default function TuitionCalculator() {
 
             </div>
           </div>
-              <AidEstimator 
-              directTotal={directTotal} 
-              housingType={housing}
-              onCampusHousingCost={breakdown.residenceHall + breakdown.mealPlan}
-              tuitionFeeCost={breakdown.tuition.total}
-              />
+          <AidEstimator
+            directTotal={directTotal}
+            housingType={housing}
+            onCampusHousingCost={breakdown.residenceHall + breakdown.mealPlan}
+            tuitionFeeCost={breakdown.tuition.total}
+          />
         </div>
       )}
     </div>
