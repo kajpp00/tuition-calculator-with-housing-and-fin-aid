@@ -1,7 +1,6 @@
 import { useState } from "react";
 
 const AidEstimator = ({ totalDirectCost }) => {
-  // Inputs
   const [scholarships, setScholarships] = useState(0);
   const [meritScholarship, setMeritScholarship] = useState(0);
   const [grantsFederal, setGrantsFederal] = useState(0);
@@ -10,7 +9,6 @@ const AidEstimator = ({ totalDirectCost }) => {
   const [subsidizedLoan, setSubsidizedLoan] = useState(0);
   const [unsubsidizedLoan, setUnsubsidizedLoan] = useState(0);
 
-  // Calculations
   const giftAid =
     Number(scholarships) +
     Number(meritScholarship) +
@@ -30,70 +28,77 @@ const AidEstimator = ({ totalDirectCost }) => {
           <label>Scholarships</label>
           <input
             type="number"
-            value={scholarships}
-            onChange={e => setScholarships(Number(e.target.value))}
             min="0"
             step="100"
+            value={scholarships}
+            onChange={e => setScholarships(Number(e.target.value))}
+            inputMode="numeric"
           />
         </div>
         <div className="form-group">
           <label>Merit Scholarship</label>
           <input
             type="number"
-            value={meritScholarship}
-            onChange={e => setMeritScholarship(Number(e.target.value))}
             min="0"
             step="100"
+            value={meritScholarship}
+            onChange={e => setMeritScholarship(Number(e.target.value))}
+            inputMode="numeric"
           />
         </div>
         <div className="form-group">
           <label>Federal Grants</label>
           <input
             type="number"
-            value={grantsFederal}
-            onChange={e => setGrantsFederal(Number(e.target.value))}
             min="0"
             step="100"
+            value={grantsFederal}
+            onChange={e => setGrantsFederal(Number(e.target.value))}
+            inputMode="numeric"
           />
         </div>
         <div className="form-group">
           <label>State Grants</label>
           <input
             type="number"
-            value={grantsState}
-            onChange={e => setGrantsState(Number(e.target.value))}
             min="0"
             step="100"
+            value={grantsState}
+            onChange={e => setGrantsState(Number(e.target.value))}
+            inputMode="numeric"
           />
         </div>
         <div className="form-group">
           <label>Outside Scholarships</label>
           <input
             type="number"
-            value={outsideScholarships}
-            onChange={e => setOutsideScholarships(Number(e.target.value))}
             min="0"
             step="100"
+            value={outsideScholarships}
+            onChange={e => setOutsideScholarships(Number(e.target.value))}
+            inputMode="numeric"
           />
         </div>
         <div className="form-group">
           <label>Subsidized Loan</label>
           <input
             type="number"
-            value={subsidizedLoan}
-            onChange={e => setSubsidizedLoan(Number(e.target.value))}
             min="0"
             step="100"
+            value={subsidizedLoan}
+            onChange={e => setSubsidizedLoan(Number(e.target.value))}
+            inputMode="numeric"
           />
         </div>
         <div className="form-group">
           <label>Unsubsidized Loan</label>
           <input
             type="number"
-            value={unsubsidizedLoan}
-            onChange={e => setUnsubsidizedLoan(Number(e.target.value))}
             min="0"
             step="100"
+            value={unsubsidizedLoan}
+            onChange={e => setUnsubsidizedLoan(Number(e.target.value))}
+            inputMode="numeric"
           />
         </div>
       </form>
