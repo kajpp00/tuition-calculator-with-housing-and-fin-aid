@@ -3,7 +3,7 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  gap:2rem;
+  gap: 2rem;
 }
 
 .calculator-form {
@@ -17,12 +17,12 @@
   top: 0;
   background: #f0f8ff;
   border: 2px solid #0074cc;
-  color:#003399;
+  color: #003399;
   border-radius: 8px;
   text-align: center;
   z-index: 100;
-  width:50%;
-  padding:1rem 0;
+  width: 50%;
+  padding: 1rem 0;
   /* padding:1rem; */
 }
 
@@ -52,12 +52,18 @@
   }
 
   .sticky-result {
-    width:100%;
+    width: 100%;
   }
 
   .form-group {
     grid-template-columns: 1fr;
     padding: .5rem
+  }
+
+  input,
+  textarea,
+  select {
+    font-size: 16px;
   }
 
 }
