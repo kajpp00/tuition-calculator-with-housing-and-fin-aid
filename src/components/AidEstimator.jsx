@@ -1,13 +1,13 @@
 import { useState } from "react";
 
 const AidEstimator = ({ totalDirectCost }) => {
-  const [scholarships, setScholarships] = useState(0);
-  const [meritScholarship, setMeritScholarship] = useState(0);
-  const [grantsFederal, setGrantsFederal] = useState(0);
-  const [grantsState, setGrantsState] = useState(0);
-  const [outsideScholarships, setOutsideScholarships] = useState(0);
-  const [subsidizedLoan, setSubsidizedLoan] = useState(0);
-  const [unsubsidizedLoan, setUnsubsidizedLoan] = useState(0);
+  const [scholarships, setScholarships] = useState('');
+  const [meritScholarship, setMeritScholarship] = useState('');
+  const [grantsFederal, setGrantsFederal] = useState('');
+  const [grantsState, setGrantsState] = useState('');
+  const [outsideScholarships, setOutsideScholarships] = useState('');
+  const [subsidizedLoan, setSubsidizedLoan] = useState('');
+  const [unsubsidizedLoan, setUnsubsidizedLoan] = useState('');
 
   const giftAid =
     Number(scholarships) +
@@ -32,7 +32,11 @@ const AidEstimator = ({ totalDirectCost }) => {
             step="100"
             value={scholarships}
             onChange={e => setScholarships(Number(e.target.value))}
-            inputMode="numeric"
+            onBlur={() => {
+              if (scholarships === '' || isNaN(Number(scholarships))) {
+                setScholarships(0);
+              }
+            }}
           />
         </div>
         <div className="form-group">
@@ -44,6 +48,11 @@ const AidEstimator = ({ totalDirectCost }) => {
             value={meritScholarship}
             onChange={e => setMeritScholarship(Number(e.target.value))}
             inputMode="numeric"
+            onBlur={() => {
+              if (meritScholarship === '' || isNaN(Number(meritScholarship))) {
+                setMeritScholarship(0);
+              }
+            }}
           />
         </div>
         <div className="form-group">
@@ -55,6 +64,11 @@ const AidEstimator = ({ totalDirectCost }) => {
             value={grantsFederal}
             onChange={e => setGrantsFederal(Number(e.target.value))}
             inputMode="numeric"
+            onBlur={() => {
+              if (grantsFederal === '' || isNaN(Number(grantsFederal))) {
+                setGrantsFederal(0);
+              }
+            }}
           />
         </div>
         <div className="form-group">
@@ -66,6 +80,11 @@ const AidEstimator = ({ totalDirectCost }) => {
             value={grantsState}
             onChange={e => setGrantsState(Number(e.target.value))}
             inputMode="numeric"
+             onBlur={() => {
+              if (grantsState === '' || isNaN(Number(grantsState))) {
+                setGrantsState(0);
+              }
+            }}
           />
         </div>
         <div className="form-group">
@@ -77,6 +96,11 @@ const AidEstimator = ({ totalDirectCost }) => {
             value={outsideScholarships}
             onChange={e => setOutsideScholarships(Number(e.target.value))}
             inputMode="numeric"
+             onBlur={() => {
+              if (outsideScholarships === '' || isNaN(Number(outsideScholarships))) {
+                setOutsideScholarships(0);
+              }
+            }}
           />
         </div>
         <div className="form-group">
@@ -88,6 +112,11 @@ const AidEstimator = ({ totalDirectCost }) => {
             value={subsidizedLoan}
             onChange={e => setSubsidizedLoan(Number(e.target.value))}
             inputMode="numeric"
+             onBlur={() => {
+              if (subsidizedLoan === '' || isNaN(Number(subsidizedLoan))) {
+                setSubsidizedLoan(0);
+              }
+            }}
           />
         </div>
         <div className="form-group">
@@ -99,6 +128,11 @@ const AidEstimator = ({ totalDirectCost }) => {
             value={unsubsidizedLoan}
             onChange={e => setUnsubsidizedLoan(Number(e.target.value))}
             inputMode="numeric"
+             onBlur={() => {
+              if (unsubsidizedLoan === '' || isNaN(Number(unsubsidizedLoan))) {
+                setUnsubsidizedLoan(0);
+              }
+            }}
           />
         </div>
       </form>

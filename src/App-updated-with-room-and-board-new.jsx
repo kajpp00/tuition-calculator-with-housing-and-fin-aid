@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import Papa from "papaparse";
 import "./TuitionCalculator.css";
-import AidEstimator from "./components/AidEstimator";
+import AidEstimator from "./components/AidEstimatorWithJavelinaPromise";
 import Tooltip from "./Tooltip";
 
 import GRAD_RES_CSV from "./assets/graduate-resident.csv?raw";
@@ -490,6 +490,7 @@ export default function TuitionCalculator() {
               </ul>
 
               {housing === "dorm" && (
+                <>
                 <ul>
                   <li>
                     <span>
@@ -510,6 +511,8 @@ export default function TuitionCalculator() {
                     </li>
                   )}
                 </ul>
+                <p>Housing Total: ${removeDecimalAndFormat(breakdown.residenceHall + breakdown.mealPlan)}</p>
+                </>
               )}
 
               <div className="cost-total">
@@ -554,7 +557,12 @@ export default function TuitionCalculator() {
 
             </div>
           </div>
-              <AidEstimator totalDirectCost={directTotal}/>
+              <AidEstimator 
+              directTotal={directTotal} 
+              housingType={housing}
+              onCampusHousingCost={breakdown.residenceHall + breakdown.mealPlan}
+              tuitionFeeCost={breakdown.tuition.total}
+              />
         </div>
       )}
     </div>
