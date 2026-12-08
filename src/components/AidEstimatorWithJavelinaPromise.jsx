@@ -204,9 +204,6 @@ const AidEstimator = ({
                 <p>
                     <strong>Total Estimated Remaining Balance:</strong> ${balanceAfterPromise.toLocaleString()}
                 </p>
-                <p>
-                    <em>*This estimate does not including indirect costs</em>
-                </p>
                 <p className="note">
                     If accepting student loans, don't forget to complete the Master Promissory Note (MPN) and Entrance Counseling at <a href="https://studentaid.gov" target="_blank" rel="noopener noreferrer">studentaid.gov</a>
                 </p>
