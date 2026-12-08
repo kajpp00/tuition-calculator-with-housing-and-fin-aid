@@ -38,6 +38,9 @@
   padding: 1rem;
 }
 
+.form-group:has(input[type="checkbox"]){
+    display: flex;
+  }
 
 
 @media screen and (max-width:768px) {

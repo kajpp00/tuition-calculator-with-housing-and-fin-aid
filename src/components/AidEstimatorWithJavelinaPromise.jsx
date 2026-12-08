@@ -163,16 +163,15 @@ const AidEstimator = ({
                         <Tooltip text="First time in college (FTIC), transfer undergraduate students and current continuing undergraduate students who qualify for Javelina Promise will have their tuition and fees fully covered for up to 4-years.">
                             <span className="tooltip-icon">ⓘ</span>
                         </Tooltip>
-                        <input
-                            type="checkbox"
-                            checked={javelinaPromise}
-                            onChange={e => setJavelinaPromise(e.target.checked)}
-                            style={{ marginLeft: '1em' }}
-                            disabled={
-                                level !== "undergraduate" || hours < 12 || residency !== "resident"
-                            }
-                        />
                     </label>
+                    <input
+                        type="checkbox"
+                        checked={javelinaPromise}
+                        onChange={e => setJavelinaPromise(e.target.checked)}
+                        disabled={
+                            level !== "undergraduate" || hours < 12 || residency !== "resident"
+                        }
+                    />
                 </div>
             </form>
             <hr />
