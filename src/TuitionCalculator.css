@@ -270,47 +270,7 @@
   width: 100%;
   border-bottom: 1px solid #ccc
 }
-/* 
-.aid-estimator-wrapper{
-  display: grid;
-  grid-template-columns: repeat(2,1fr);
-  grid-template-rows: auto 1fr;
-  column-gap:2rem;
-  border-top:1px solid #ccc;
-  border-bottom:1px solid #ccc;
-}
 
-
-.aid-estimator-form {
-  grid-column-start:1;
-  grid-row-start:2;
-}
-
-.aid-estimator-form input {
-  
-}
-
-.aid-estimator-results {
-  grid-column-start: 2;
-  grid-row-start:2;
-}
-@media screen and (max-width: 768px){
-  .aid-estimator-wrapper {
-    grid-template-columns: repeat(1,1fr);
-    grid-template-rows: repeat(3,auto)!important;
-    row-gap:1rem;
-  }
-
-.aid-estimator-form {
-    grid-row-start: 2!important;
-    grid-column-start:1!important;
-  } 
-
-  .aid-estimator-results {
-    grid-row-start: 3!important;
-    grid-column-start:1!important;
-  } 
-} */
 
 .breakdown-section {
   display: flex;

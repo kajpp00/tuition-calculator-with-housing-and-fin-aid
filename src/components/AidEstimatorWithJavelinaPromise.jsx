@@ -4,217 +4,225 @@ import '../aid-estimator.css'
 
 // Utility function for formatting
 function removeDecimalAndFormat(input) {
-  const num = parseFloat(input?.toString().replace(/[$,]/g, "") || "0");
-  if (isNaN(num)) return "0";
-  return Math.trunc(num).toLocaleString();
+    const num = parseFloat(input?.toString().replace(/[$,]/g, "") || "0");
+    if (isNaN(num)) return "0";
+    return Math.trunc(num).toLocaleString();
 }
 
 // Only allow numbers
 const handleNumberValueChange = (setter, e) => {
-  const digitsOnly = e.target.value.replace(/\D/g, '');
-  setter(digitsOnly);
+    const digitsOnly = e.target.value.replace(/\D/g, '');
+    setter(digitsOnly);
 };
 
 const AidEstimator = ({
-  directTotal = 0,
-  tuitionFeeCost = 0,
-  housingType = 'home',
-  level = 'undergraduate',
-  hours = 12,
-  residency = "resident",
+    directTotal = 0,
+    tuitionFeeCost = 0,
+    housingType = 'home',
+    level = 'undergraduate',
+    hours = 12,
+    residency = "resident",
 }) => {
-  const [scholarships, setScholarships] = useState('');
-  const [meritScholarship, setMeritScholarship] = useState('');
-  const [grantsFederal, setGrantsFederal] = useState('');
-  const [grantsState, setGrantsState] = useState('');
-  const [outsideScholarships, setOutsideScholarships] = useState('');
-  const [subsidizedLoan, setSubsidizedLoan] = useState('');
-  const [unsubsidizedLoan, setUnsubsidizedLoan] = useState('');
-  const [javelinaPromise, setJavelinaPromise] = useState(false);
+    const [scholarships, setScholarships] = useState('');
+    const [meritScholarship, setMeritScholarship] = useState('');
+    const [grantsFederal, setGrantsFederal] = useState('');
+    const [grantsState, setGrantsState] = useState('');
+    const [outsideScholarships, setOutsideScholarships] = useState('');
+    const [subsidizedLoan, setSubsidizedLoan] = useState('');
+    const [unsubsidizedLoan, setUnsubsidizedLoan] = useState('');
+    const [javelinaPromise, setJavelinaPromise] = useState(false);
 
-  // Eligibility: undergraduate, 12+ hours, resident
-  const eligiblePromise = (
-    level === "undergraduate" &&
-    hours >= 12 &&
-    residency === "resident"
-  );
+    // Eligibility: undergraduate, 12+ hours, resident
+    const eligiblePromise = (
+        level === "undergraduate" &&
+        hours >= 12 &&
+        residency === "resident"
+    );
 
-  useEffect(() => {
-    if (!eligiblePromise && javelinaPromise) {
-      setJavelinaPromise(false);
+    useEffect(() => {
+        if (!eligiblePromise && javelinaPromise) {
+            setJavelinaPromise(false);
+        }
+    }, [eligiblePromise, javelinaPromise]);
+
+    const num = val => {
+        const n = parseFloat(val);
+        return isNaN(n) ? 0 : n;
+    };
+
+    const giftAid =
+        num(scholarships) +
+        num(meritScholarship) +
+        num(grantsFederal) +
+        num(grantsState) +
+        num(outsideScholarships);
+
+    const studentLoans = num(subsidizedLoan) + num(unsubsidizedLoan);
+
+    // Promise covers remaining tuition & fees after gift aid, not loans
+    let tuitionFeesAfterGiftAid = tuitionFeeCost - giftAid;
+    let promiseApplied = 0;
+    if (javelinaPromise && tuitionFeesAfterGiftAid > 0) {
+        promiseApplied = tuitionFeesAfterGiftAid;
+        tuitionFeesAfterGiftAid = 0;
     }
-  }, [eligiblePromise, javelinaPromise]);
 
-  const num = val => {
-    const n = parseFloat(val);
-    return isNaN(n) ? 0 : n;
-  };
+    // Remaining balance
+    const balanceAfterGiftAid = directTotal - giftAid;
+    const balanceAfterPromise = balanceAfterGiftAid - promiseApplied;
+    const balanceAfterLoans = balanceAfterPromise - studentLoans;
 
-  const giftAid =
-    num(scholarships) +
-    num(meritScholarship) +
-    num(grantsFederal) +
-    num(grantsState) +
-    num(outsideScholarships);
+    // Return to zero if blurred empty
+    const handleBlur = (setter, val) => {
+        if (val === '' || isNaN(Number(val))) setter('0');
+    };
 
-  const studentLoans = num(subsidizedLoan) + num(unsubsidizedLoan);
+    return (
+        <div className="aid-estimator-wrapper">
+            <h3>TAMUK Estimated Financial Aid Offer</h3>
+            <form className="aid-estimator-form" onSubmit={e => e.preventDefault()}>
+                <div className="form-group">
+                    <label htmlFor="scholarships">Scholarships (Scholarship Universe)</label>
+                    <input
+                        id="scholarships"
+                        type="number"
+                        min="0"
+                        step="100"
+                        inputMode="numeric"
+                        value={scholarships}
+                        onChange={e => handleNumberValueChange(setScholarships, e)}
+                        onBlur={() => handleBlur(setScholarships, scholarships)}
+                    />
+                </div>
+                <div className="form-group">
+                    <label htmlFor="merit">Merit Scholarship (i.e. Academic Excellence/Presidential Excellence/Transfer Excellence)</label>
+                    <input
+                        id="merit"
+                        type="number"
+                        min="0"
+                        step="100"
+                        inputMode="numeric"
+                        value={meritScholarship}
+                        onChange={e => handleNumberValueChange(setMeritScholarship, e)}
+                        onBlur={() => handleBlur(setMeritScholarship, meritScholarship)}
+                    />
+                </div>
+                <div className="form-group">
+                    <label htmlFor="fed-grant">Federal Grants (i.e. PELL/SEOG)</label>
+                    <input
+                        id='fed-grant'
+                        type="number"
+                        min="0"
+                        step="100"
+                        inputMode="numeric"
+                        value={grantsFederal}
+                        onChange={e => handleNumberValueChange(setGrantsFederal, e)}
+                        onBlur={() => handleBlur(setGrantsFederal, grantsFederal)}
+                    />
+                </div>
+                <div className="form-group">
+                    <label htmlFor="state-grant">State Grant (i.e. TEXAS Grant)</label>
+                    <input
+                        id='state-grant'
+                        type="number"
+                        min="0"
+                        step="100"
+                        inputMode="numeric"
+                        value={grantsState}
+                        onChange={e => handleNumberValueChange(setGrantsState, e)}
+                        onBlur={() => handleBlur(setGrantsState, grantsState)}
+                    />
+                </div>
+                <div className="form-group">
+                    <label htmlFor="outside-scholarship">Outside Scholarships</label>
+                    <input
+                        id='outside-scholarship'
+                        type="number"
+                        min="0"
+                        step="100"
+                        inputMode="numeric"
+                        value={outsideScholarships}
+                        onChange={e => handleNumberValueChange(setOutsideScholarships, e)}
+                        onBlur={() => handleBlur(setOutsideScholarships, outsideScholarships)}
+                    />
+                </div>
+                <div className="form-group">
+                    <label htmlFor="subsidized-loan">Subsidized Loan</label>
+                    <input
+                        id='subsidized-loan'
+                        type="number"
+                        min="0"
+                        step="100"
+                        inputMode="numeric"
+                        value={subsidizedLoan}
+                        onChange={e => handleNumberValueChange(setSubsidizedLoan, e)}
+                        onBlur={() => handleBlur(setSubsidizedLoan, subsidizedLoan)}
+                    />
+                </div>
+                <div className="form-group">
+                    <label htmlFor="unsubsidized-loan">Unsubsidized Loan</label>
+                    <input
+                        id='unsubsidized-loan'
+                        type="number"
+                        min="0"
+                        step="100"
+                        inputMode="numeric"
+                        value={unsubsidizedLoan}
+                        onChange={e => handleNumberValueChange(setUnsubsidizedLoan, e)}
+                        onBlur={() => handleBlur(setUnsubsidizedLoan, unsubsidizedLoan)}
+                    />
+                </div>
+                <div className="form-group jprom-checkbox">
+                    <label htmlFor="jprom">
+                        Javelina Promise+ Eligible? (<a href="https://www.tamuk.edu/javelinapromise" title="Check Eligibility" target="_blank" rel="noopener noreferrer">Check Eligibility</a>)
+                        <Tooltip text="First time in college (FTIC), transfer undergraduate students and current continuing undergraduate students who qualify for Javelina Promise will have their tuition and fees fully covered for up to 4-years.">
+                            <span className="tooltip-icon">ⓘ</span>
+                        </Tooltip>
+                    </label>
+                    <input
+                        id='jprom'
+                        type="checkbox"
+                        checked={javelinaPromise}
+                        onChange={e => setJavelinaPromise(e.target.checked)}
+                        disabled={!eligiblePromise}
+                    />
+                    {!eligiblePromise && (
+                        <div style={{ color: "#003399", fontSize: "0.93em", marginTop: "0.4em" }}>
+                            Eligible only for undergraduate residents with 12+ hours.
+                        </div>
+                    )}
+                </div>
+            </form>
 
-  // Promise covers remaining tuition & fees after gift aid, not loans
-  let tuitionFeesAfterGiftAid = tuitionFeeCost - giftAid;
-  let promiseApplied = 0;
-  if (javelinaPromise && tuitionFeesAfterGiftAid > 0) {
-    promiseApplied = tuitionFeesAfterGiftAid;
-    tuitionFeesAfterGiftAid = 0;
-  }
-
-  // Remaining balance
-  const balanceAfterGiftAid = directTotal - giftAid;
-  const balanceAfterPromise = balanceAfterGiftAid - promiseApplied;
-  const balanceAfterLoans = balanceAfterPromise - studentLoans;
-
-  // Return to zero if blurred empty
-  const handleBlur = (setter, val) => {
-    if (val === '' || isNaN(Number(val))) setter('0');
-  };
-
-  return (
-    <div className="aid-estimator-wrapper">
-      <h3>Estimate Grants, Scholarships & Loans</h3>
-      <form className="aid-estimator-form" onSubmit={e => e.preventDefault()}>
-        <div className="form-group">
-          <label>Scholarships (Scholarship Universe)</label>
-          <input
-            type="number"
-            min="0"
-            step="100"
-            inputMode="numeric"
-            value={scholarships}
-            onChange={e => handleNumberValueChange(setScholarships, e)}
-            onBlur={() => handleBlur(setScholarships, scholarships)}
-          />
-        </div>
-        <div className="form-group">
-          <label>Merit Scholarship (i.e. Academic Excellence/Presidential Excellence/Transfer Excellence)</label>
-          <input
-            type="number"
-            min="0"
-            step="100"
-            inputMode="numeric"
-            value={meritScholarship}
-            onChange={e => handleNumberValueChange(setMeritScholarship, e)}
-            onBlur={() => handleBlur(setMeritScholarship, meritScholarship)}
-          />
-        </div>
-        <div className="form-group">
-          <label>Federal Grants (i.e. PELL/SEOG)</label>
-          <input
-            type="number"
-            min="0"
-            step="100"
-            inputMode="numeric"
-            value={grantsFederal}
-            onChange={e => handleNumberValueChange(setGrantsFederal, e)}
-            onBlur={() => handleBlur(setGrantsFederal, grantsFederal)}
-          />
-        </div>
-        <div className="form-group">
-          <label>State Grant (i.e. TEXAS Grant)</label>
-          <input
-            type="number"
-            min="0"
-            step="100"
-            inputMode="numeric"
-            value={grantsState}
-            onChange={e => handleNumberValueChange(setGrantsState, e)}
-            onBlur={() => handleBlur(setGrantsState, grantsState)}
-          />
-        </div>
-        <div className="form-group">
-          <label>Outside Scholarships</label>
-          <input
-            type="number"
-            min="0"
-            step="100"
-            inputMode="numeric"
-            value={outsideScholarships}
-            onChange={e => handleNumberValueChange(setOutsideScholarships, e)}
-            onBlur={() => handleBlur(setOutsideScholarships, outsideScholarships)}
-          />
-        </div>
-        <div className="form-group">
-          <label>Subsidized Loan</label>
-          <input
-            type="number"
-            min="0"
-            step="100"
-            inputMode="numeric"
-            value={subsidizedLoan}
-            onChange={e => handleNumberValueChange(setSubsidizedLoan, e)}
-            onBlur={() => handleBlur(setSubsidizedLoan, subsidizedLoan)}
-          />
-        </div>
-        <div className="form-group">
-          <label>Unsubsidized Loan</label>
-          <input
-            type="number"
-            min="0"
-            step="100"
-            inputMode="numeric"
-            value={unsubsidizedLoan}
-            onChange={e => handleNumberValueChange(setUnsubsidizedLoan, e)}
-            onBlur={() => handleBlur(setUnsubsidizedLoan, unsubsidizedLoan)}
-          />
-        </div>
-        <div className="form-group">
-          <label>
-            Javelina Promise+ Eligible? (<a href="https://www.tamuk.edu/javelinapromise" title="Check Eligibility" target="_blank" rel="noopener noreferrer">Check Eligibility</a>)
-            <Tooltip text="First time in college (FTIC), transfer undergraduate students and current continuing undergraduate students who qualify for Javelina Promise will have their tuition and fees fully covered for up to 4-years.">
-              <span className="tooltip-icon">ⓘ</span>
-            </Tooltip>
-          </label>
-          <input
-            type="checkbox"
-            checked={javelinaPromise}
-            onChange={e => setJavelinaPromise(e.target.checked)}
-            disabled={!eligiblePromise}
-          />
-          {!eligiblePromise && (
-            <div style={{color:"#003399", fontSize:"0.93em", marginTop:"0.4em"}}>
-              Eligible only for undergraduate residents with 12+ hours.
+            <div className="aid-estimator-results">
+                <p>
+                    <strong>Total Estimated Gift Aid:</strong> ${removeDecimalAndFormat(giftAid)}
+                </p>
+                <p>
+                    <strong>Balance After Gift Aid:</strong> <strong>${removeDecimalAndFormat(balanceAfterGiftAid)}</strong>
+                </p>
+                <hr />
+                {javelinaPromise && (
+                    <p>
+                        <strong>Javelina Promise Applied (Tuition & Fees):</strong> -${removeDecimalAndFormat(promiseApplied)}
+                    </p>
+                )}
+                <p>
+                    <strong>Balance After Promise:</strong> ${removeDecimalAndFormat(balanceAfterPromise)}
+                </p>
+                <hr />
+                <p>
+                    <strong>Total Estimated Student Loans:</strong> ${removeDecimalAndFormat(studentLoans)}
+                </p>
+                <p className="highlighted">
+                    <strong>Estimated Remaining Balance:</strong> ${removeDecimalAndFormat(balanceAfterLoans)}
+                </p>
+                <p className="note">
+                    If accepting student loans, don't forget to complete the Master Promissory Note (MPN) and Entrance Counseling at <a href="https://studentaid.gov" target="_blank" rel="noopener noreferrer">studentaid.gov</a>
+                </p>
             </div>
-          )}
         </div>
-      </form>
-      <hr />
-      <div className="aid-estimator-results">
-        <p>
-          <strong>Total Estimated Gift Aid:</strong> -${removeDecimalAndFormat(giftAid)}
-        </p>
-        <p>
-          <strong>Balance After Gift Aid:</strong> <strong>${removeDecimalAndFormat(balanceAfterGiftAid)}</strong>
-        </p>
-        <hr/>
-        {javelinaPromise && (
-          <p>
-            <strong>Javelina Promise Applied (Tuition & Fees):</strong> -${removeDecimalAndFormat(promiseApplied)}
-          </p>
-        )}
-        <p>
-          <strong>Balance After Promise:</strong> ${removeDecimalAndFormat(balanceAfterPromise)}
-        </p>
-        <hr/>
-        <p>
-          <strong>Total Estimated Student Loans:</strong> ${removeDecimalAndFormat(studentLoans)}
-        </p>
-        <p className="highlighted">
-          <strong>Estimated Remaining Balance:</strong> ${removeDecimalAndFormat(balanceAfterLoans)}
-        </p>
-        <p className="note">
-          If accepting student loans, don't forget to complete the Master Promissory Note (MPN) and Entrance Counseling at <a href="https://studentaid.gov" target="_blank" rel="noopener noreferrer">studentaid.gov</a>
-        </p>
-      </div>
-    </div>
-  );
+    );
 };
 
 export default AidEstimator;

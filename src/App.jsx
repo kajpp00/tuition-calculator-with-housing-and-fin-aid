@@ -24,6 +24,7 @@ export default function TuitionCalculator() {
   const [animatedCost, setAnimatedCost] = useState(null);
   const [breakdown, setBreakdown] = useState(null);
   const [showBreakdown, setShowBreakdown] = useState(false);
+  const [showAidEstimator, setShowAidEstimator] = useState(false);
 
   const [tuitionData, setTuitionData] = useState({});
   const [additionalData, setAdditionalData] = useState([]);
@@ -314,8 +315,8 @@ export default function TuitionCalculator() {
               value={level}
               onChange={(e) => setLevel(e.target.value)}
             >
-              <option value="undergraduate">Undergraduate</option>
-              <option value="graduate">Graduate</option>
+              <option value="undergraduate">Undergraduate (UG)</option>
+              <option value="graduate">Graduate (GR/DR)</option>
             </select>
           </div>
 
@@ -420,7 +421,11 @@ export default function TuitionCalculator() {
           </div>
 
           <div className="form-group hours-slider">
-            <label htmlFor="hours">Number of Hours: {hours}</label>
+            <label htmlFor="hours">Number of Hours: {hours}
+              <Tooltip text="UG full-time is 12+hours (9+ for Graduate)">
+                <span className="tooltip-icon">ⓘ</span>
+              </Tooltip>
+            </label>
             <input
               id="hours"
               type="range"
@@ -434,7 +439,7 @@ export default function TuitionCalculator() {
 
         <div className="sticky-result">
           <div className="estimated-cost">
-            Tuition and Fees
+            Tuition and Manditory Fees
             <br />
             <strong>${animatedCost}</strong>
           </div>
@@ -516,7 +521,7 @@ export default function TuitionCalculator() {
                       </li>
                     )}
                     <li className="subtotals">
-                      <span>Housing Total:</span>
+                      <span>Housing Total (subject to change):</span>
                       <span>${removeDecimalAndFormat(breakdown.residenceHall + breakdown.mealPlan)}</span>
                     </li>
                   </ul>
@@ -537,16 +542,32 @@ export default function TuitionCalculator() {
               removeDecimalAndFormat={removeDecimalAndFormat}
             />
           </div>
-          <AidEstimator
-            directTotal={directTotal}
-            housingType={housing}
-            onCampusHousingCost={breakdown.residenceHall + breakdown.mealPlan}
-            tuitionFeeCost={breakdown.tuition.total}
-            level={level}
-            hours={hours}
-            residency={residency}
-            removeDecimalAndFormat={removeDecimalAndFormat}
-          />
+          <button
+            type="button"
+            className="toggle-breakdown"
+            style={{
+              margin: "2rem 0 1rem 0",
+              padding: "0.7em 1.5em",
+              border: "none",
+              cursor: "pointer",
+              fontSize: "1rem"
+            }}
+            onClick={() => setShowAidEstimator(!showAidEstimator)}
+          >
+            {showAidEstimator ? "Hide Financial Aid Estimator" : "Calculate Financial Aid"}
+          </button>
+          {showAidEstimator && (
+            <AidEstimator
+              directTotal={directTotal}
+              housingType={housing}
+              onCampusHousingCost={breakdown.residenceHall + breakdown.mealPlan}
+              tuitionFeeCost={breakdown.tuition.total}
+              level={level}
+              hours={hours}
+              residency={residency}
+              removeDecimalAndFormat={removeDecimalAndFormat}
+            />
+          )}
         </div>
       )}
     </div>
