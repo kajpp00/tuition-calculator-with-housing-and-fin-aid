@@ -37,6 +37,7 @@
   .aid-estimator-results {
     grid-row-start: 3!important;
     grid-column-start:1!important;
+    padding:.5rem
   } 
 
   .aid-estimator-form {
@@ -113,6 +114,7 @@
   border-radius: 6px;
   margin: 1em 0 0 0;
   font-size: 0.95rem;
+  display: block;
 }
 
 .aid-estimator-results .highlighted {

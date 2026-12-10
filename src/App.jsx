@@ -25,7 +25,7 @@ export default function TuitionCalculator() {
   const [studentStatus, setStudentStatus] = useState("new");
   const [level, setLevel] = useState("undergraduate");
   const [residency, setResidency] = useState("resident");
-  const [hours, setHours] = useState(12);
+  const [hours, setHours] = useState(15);
   const [housing, setHousing] = useState("home");
   const [term, setTerm] = useState("fallspring");
 

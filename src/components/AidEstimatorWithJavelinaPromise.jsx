@@ -18,13 +18,11 @@ const handleNumberValueChange = (setter, e) => {
 const AidEstimator = ({
     directTotal = 0,
     tuitionFeeCost = 0,
-    housingType = 'home',
     level = 'undergraduate',
     hours = 12,
     residency = "resident",
 }) => {
     const [scholarships, setScholarships] = useState('');
-    const [meritScholarship, setMeritScholarship] = useState('');
     const [grantsFederal, setGrantsFederal] = useState('');
     const [grantsState, setGrantsState] = useState('');
     const [outsideScholarships, setOutsideScholarships] = useState('');
@@ -52,7 +50,6 @@ const AidEstimator = ({
 
     const giftAid =
         num(scholarships) +
-        num(meritScholarship) +
         num(grantsFederal) +
         num(grantsState) +
         num(outsideScholarships);
@@ -83,10 +80,9 @@ const AidEstimator = ({
             <form className="aid-estimator-form" onSubmit={e => e.preventDefault()}>
                 <div className="aid-estimator-heading">
                     <p>Grants and Scholarships</p>
-               
                 </div>
                 <div className="form-group">
-                    <label htmlFor="scholarships">Scholarships (Scholarship Universe)</label>
+                    <label htmlFor="scholarships">Institutional Scholarships (viewable in Scholarship Universe)</label>
                     <input
                         id="scholarships"
                         type="number"
@@ -99,16 +95,16 @@ const AidEstimator = ({
                     />
                 </div>
                 <div className="form-group">
-                    <label htmlFor="merit">Merit Scholarship (i.e. Academic Excellence/Presidential Excellence/Transfer Excellence)</label>
+                    <label htmlFor="outside-scholarship">Outside/Private Scholarships</label>
                     <input
-                        id="merit"
+                        id='outside-scholarship'
                         type="number"
                         min="0"
                         step="100"
                         inputMode="numeric"
-                        value={meritScholarship}
-                        onChange={e => handleNumberValueChange(setMeritScholarship, e)}
-                        onBlur={() => handleBlur(setMeritScholarship, meritScholarship)}
+                        value={outsideScholarships}
+                        onChange={e => handleNumberValueChange(setOutsideScholarships, e)}
+                        onBlur={() => handleBlur(setOutsideScholarships, outsideScholarships)}
                     />
                 </div>
                 <div className="form-group">
@@ -135,19 +131,6 @@ const AidEstimator = ({
                         value={grantsState}
                         onChange={e => handleNumberValueChange(setGrantsState, e)}
                         onBlur={() => handleBlur(setGrantsState, grantsState)}
-                    />
-                </div>
-                <div className="form-group">
-                    <label htmlFor="outside-scholarship">Outside Scholarships</label>
-                    <input
-                        id='outside-scholarship'
-                        type="number"
-                        min="0"
-                        step="100"
-                        inputMode="numeric"
-                        value={outsideScholarships}
-                        onChange={e => handleNumberValueChange(setOutsideScholarships, e)}
-                        onBlur={() => handleBlur(setOutsideScholarships, outsideScholarships)}
                     />
                 </div>
                 <div className="form-group jprom-checkbox">
@@ -208,6 +191,20 @@ const AidEstimator = ({
             <div className="aid-estimator-results">
                 <ul>
                     <li>
+                        <strong>
+                            <span>
+                                Total Direct Costs:
+                            </span>
+                        </strong>
+                        <strong>
+                            <span>
+                                ${removeDecimalAndFormat(directTotal)}
+                            </span>
+                        </strong>
+                    </li>
+                </ul>
+                <ul>
+                    <li>
                         <span>
                             Total Gift Aid:
                         </span>
@@ -215,8 +212,8 @@ const AidEstimator = ({
                             ${removeDecimalAndFormat(giftAid)}
                         </span>
                     </li>
-                    <li className="subtotals">
-                        <span>Balance After Gift Aid:</span>
+                    <li>
+                        <span><strong>Balance After Gift Aid:</strong></span>
                         <span>${removeDecimalAndFormat(balanceAfterGiftAid)}</span>
                     </li>
                 </ul>
@@ -251,7 +248,9 @@ const AidEstimator = ({
                     <strong>Estimated Remaining Balance:</strong> ${removeDecimalAndFormat(balanceAfterLoans)}
                 </p>
                 <p className="note">
-                    If accepting student loans, don't forget to complete the Master Promissory Note (MPN) and Entrance Counseling at <a href="https://studentaid.gov" target="_blank" rel="noopener noreferrer">studentaid.gov</a>
+                    If accepting student loans, don't forget to complete the <a href="https://studentaid.gov/mpn/">Master Promissory Note (MPN) </a>
+                    and <a href="https://studentaid.gov/entrance-counseling">Entrance Counseling </a>
+                    at <a href="https://studentaid.gov/mpn/" target="_blank" rel="noopener noreferrer">studentaid.gov</a>
                 </p>
             </div>
         </div>
