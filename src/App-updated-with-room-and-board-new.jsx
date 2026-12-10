@@ -3,6 +3,7 @@ import Papa from "papaparse";
 import "./TuitionCalculator.css";
 import AidEstimator from "./components/AidEstimatorWithJavelinaPromise";
 import Tooltip from "./Tooltip";
+import IndirectCosts from "./components/IndirectCosts";
 
 import GRAD_RES_CSV from "./assets/graduate-resident.csv?raw";
 import GRAD_NONRES_CSV from "./assets/graduate-nonresident.csv?raw";
@@ -15,7 +16,7 @@ import MEAL_PLANS from "./assets/meal-plan-rates.csv?raw";
 export default function TuitionCalculator() {
   const [level, setLevel] = useState("undergraduate");
   const [residency, setResidency] = useState("resident");
-  const [hours, setHours] = useState(15);
+  const [hours, setHours] = useState(12);
   const [housing, setHousing] = useState("home");
   const [term, setTerm] = useState("fallspring");
 
@@ -365,7 +366,11 @@ export default function TuitionCalculator() {
               </div>
 
               <div className="form-group">
-                <label htmlFor="suite">Room Type</label>
+                <label htmlFor="suite">Bedroom Type 
+                <Tooltip text="Bedroom options are subject to availability">
+                  <span className="tooltip-icon">ⓘ</span>
+                </Tooltip>
+                </label>
                 <select
                   id="suite"
                   value={selectedSuite}
