@@ -212,7 +212,7 @@ const AidEstimator = ({
                             <strong>Javelina Promise+ Applied to Tuition and Manditory Fees:</strong> -${removeDecimalAndFormat(promiseApplied)}
                         </p>
                         <p>
-                            <strong>Balance After Javelina Promise+:</strong> ${removeDecimalAndFormat(balanceAfterPromise)}
+                            <strong>Balance After Javelina Promise+:</strong> <strong>${removeDecimalAndFormat(balanceAfterPromise)}</strong>
                         </p>
                     </>
                 )}

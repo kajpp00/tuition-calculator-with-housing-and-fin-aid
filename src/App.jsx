@@ -470,6 +470,9 @@ export default function TuitionCalculator() {
           <div className="estimated-cost">
             Tuition and Manditory Fees
             <br />
+          </div>
+          <div className="estimated-total">
+            
             <strong>${animatedCost}</strong>
           </div>
 

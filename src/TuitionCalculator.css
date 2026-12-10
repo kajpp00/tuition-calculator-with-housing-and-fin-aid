@@ -108,6 +108,11 @@
   font-weight: bold;
 }
 
+.estimated-total {
+   font-size: clamp(2rem, 1rem + 1.5vw, 4.5rem);
+  line-height: 1.15;
+}
+
 .toggle-breakdown {
   margin-top: 0.5rem;
   background-color: #0074cc;
