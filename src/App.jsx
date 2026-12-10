@@ -468,7 +468,7 @@ export default function TuitionCalculator() {
 
         <div className="sticky-result">
           <div className="estimated-cost">
-            Tuition and Manditory Fees
+            Tuition & Manditory Fees
             <br />
           </div>
           <div className="estimated-total"> 

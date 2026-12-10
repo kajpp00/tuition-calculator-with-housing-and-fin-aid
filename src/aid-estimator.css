@@ -19,6 +19,7 @@
 .aid-estimator-results {
   grid-column-start: 2;
   grid-row-start:2;
+  padding:1rem
 }
 
 @media screen and (max-width: 768px){
@@ -37,6 +38,16 @@
     grid-row-start: 3!important;
     grid-column-start:1!important;
   } 
+
+  .aid-estimator-form {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .aid-estimator-form .form-group {
+    flex: 1 1 100%;
+  }
+
 } 
 
 .aid-estimator-wrapper h3 {
@@ -46,21 +57,22 @@
   font-size: 1.35rem;
   letter-spacing: 0.02em;
   text-align: left;
+  padding-left:.5rem;
+}
+
+.aid-estimator-wrapper h4 {
+  color: #003399;
+  font-weight: bold;
+  font-size: 1.2rem;
 }
 
 .aid-estimator-form .form-group {
   flex: 1 1 220px;
   display: flex;
   flex-direction: column;
-  /* margin-bottom: 0.7rem; */
+  margin-bottom: 0.7rem;
 }
 
-.aid-estimator-form label {
-  font-size: 1rem;
-  font-weight: 600;
-  color: #003399;
-  margin-bottom: 0.25em;
-}
 
 .aid-estimator-form input[type="number"] {
   font-size: 1.08rem;
@@ -83,8 +95,8 @@
 }
 
 .aid-estimator-results p {
-  font-size: 1.09rem;
-  margin: 0.75em 0 0.5em 0;
+  /* font-size: 1.09rem; */
+  /* margin: 0.75em 0 0.5em 0; */
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -119,17 +131,16 @@
   justify-content: space-between;
 }
 
-@media (max-width: 700px) {
-  .aid-estimator-wrapper {
-    padding: 1.2rem 0.5rem;
-  }
-
-  .aid-estimator-form {
-    flex-direction: column;
-    gap: 0.5rem;
-  }
-
-  .aid-estimator-form .form-group {
-    flex: 1 1 100%;
-  }
+.jprom-checkbox label {
+  width:100%;
 }
+
+.aid-estimator-heading p {
+  padding-left:.5rem;
+  font-weight: bold;
+  color:#003399;
+  font-size:1.2rem;
+  margin-bottom:.7rem;
+  margin-top:2rem
+}
+

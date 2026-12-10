@@ -81,6 +81,10 @@ const AidEstimator = ({
         <div className="aid-estimator-wrapper">
             <h3>TAMUK Estimated Financial Aid Offer</h3>
             <form className="aid-estimator-form" onSubmit={e => e.preventDefault()}>
+                <div className="aid-estimator-heading">
+                    <p>Grants and Scholarships</p>
+               
+                </div>
                 <div className="form-group">
                     <label htmlFor="scholarships">Scholarships (Scholarship Universe)</label>
                     <input
@@ -146,6 +150,33 @@ const AidEstimator = ({
                         onBlur={() => handleBlur(setOutsideScholarships, outsideScholarships)}
                     />
                 </div>
+                <div className="form-group jprom-checkbox">
+                    <label htmlFor="jprom">
+                        Javelina Promise+ (<a href="https://www.tamuk.edu/javelinapromise" title="More details about Javelina Promise+" target="_blank" rel="noopener noreferrer">More Details</a>)
+                    </label>
+                    <Tooltip text="First time in college (FTIC), transfer undergraduate students and current continuing undergraduate students who qualify for Javelina Promise+ will have their tuition and fees fully covered for up to 4-years.">
+                        <span className="tooltip-icon">ⓘ</span>
+                    </Tooltip>
+                    <div style={{ margin: '0 auto' }}>
+                        <input
+                            id='jprom'
+                            type="checkbox"
+                            checked={javelinaPromise}
+                            onChange={e => setJavelinaPromise(e.target.checked)}
+                            disabled={!eligiblePromise}
+                        />
+                    </div>
+                    {!eligiblePromise && (
+                        <>
+                            <div style={{ color: "#003399", fontSize: "0.93em", marginTop: "0.4em" }}>
+                                Eligible only for undergraduate residents with 12+ hours.
+                            </div>
+                        </>
+                    )}
+                </div>
+                <div className="aid-estimator-heading">
+                    <p>Student Loans</p>
+                </div>
                 <div className="form-group">
                     <label htmlFor="subsidized-loan">Subsidized Loan</label>
                     <input
@@ -172,55 +203,51 @@ const AidEstimator = ({
                         onBlur={() => handleBlur(setUnsubsidizedLoan, unsubsidizedLoan)}
                     />
                 </div>
-                <div className="form-group jprom-checkbox">
-                    <label htmlFor="jprom">
-                        Javelina Promise+<br />(<a href="https://www.tamuk.edu/javelinapromise" title="More details about Javelina Promise+" target="_blank" rel="noopener noreferrer">More Details</a>)
-                        <Tooltip text="First time in college (FTIC), transfer undergraduate students and current continuing undergraduate students who qualify for Javelina Promise+ will have their tuition and fees fully covered for up to 4-years.">
-                            <span className="tooltip-icon">ⓘ</span>
-                        </Tooltip>
-                    </label>
-                    <div style={{ margin: '0 auto' }}>
-                        <input
-                            id='jprom'
-                            type="checkbox"
-                            checked={javelinaPromise}
-                            onChange={e => setJavelinaPromise(e.target.checked)}
-                            disabled={!eligiblePromise}
-                        />
-                        {!eligiblePromise && (
-                            <>
-                                <div style={{ color: "#003399", fontSize: "0.93em", marginTop: "0.4em" }}>
-                                    Eligible only for undergraduate residents with 12+ hours.
-                                </div>
-                            </>
-                        )}
-                    </div>
-                </div>
             </form>
 
             <div className="aid-estimator-results">
-                <p>
-                    <strong>Total Estimated Gift Aid:</strong> ${removeDecimalAndFormat(giftAid)}
-                </p>
-                <p>
-                    <strong>Balance After Gift Aid:</strong> <strong>${removeDecimalAndFormat(balanceAfterGiftAid)}</strong>
-                </p>
+                <ul>
+                    <li>
+                        <span>
+                            Total Gift Aid:
+                        </span>
+                        <span>
+                            ${removeDecimalAndFormat(giftAid)}
+                        </span>
+                    </li>
+                    <li className="subtotals">
+                        <span>Balance After Gift Aid:</span>
+                        <span>${removeDecimalAndFormat(balanceAfterGiftAid)}</span>
+                    </li>
+                </ul>
                 {javelinaPromise && (
                     <>
                         <hr />
-                        <p>
-                            <strong>Javelina Promise+ Applied to Tuition and Manditory Fees:</strong> -${removeDecimalAndFormat(promiseApplied)}
-                        </p>
-                        <p>
-                            <strong>Balance After Javelina Promise+:</strong> <strong>${removeDecimalAndFormat(balanceAfterPromise)}</strong>
-                        </p>
+                        <ul>
+                            <li>
+                                <span>
+                                    Javelina Promise+ Applied to Tuition & Fees:
+                                </span>
+                                <span>
+                                    ${removeDecimalAndFormat(promiseApplied)}
+                                </span>
+                            </li>
+                            <li className="subtotals">
+                                <span>
+                                    Balance After Javelina Promise+:
+                                </span>
+                                <span>
+                                    ${removeDecimalAndFormat(balanceAfterPromise)}
+                                </span>
+                            </li>
+                        </ul>
                     </>
                 )}
                 <hr />
                 <p>
-                    <strong>Total Estimated Student Loans:</strong> ${removeDecimalAndFormat(studentLoans)}
+                    <strong>Total Student Loans:</strong> ${removeDecimalAndFormat(studentLoans)}
                 </p>
-                <p className="highlighted">
+                <p className="cost-total">
                     <strong>Estimated Remaining Balance:</strong> ${removeDecimalAndFormat(balanceAfterLoans)}
                 </p>
                 <p className="note">
