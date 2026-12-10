@@ -5,15 +5,24 @@ import AidEstimator from "./components/AidEstimatorWithJavelinaPromise";
 import Tooltip from "./Tooltip";
 import IndirectCosts from "./components/IndirectCosts";
 
-import GRAD_RES_CSV from "./assets/graduate-resident.csv?raw";
-import GRAD_NONRES_CSV from "./assets/graduate-nonresident.csv?raw";
-import UNDERGRAD_NONRES_CSV from "./assets/undergraduate-nonresident.csv?raw";
-import UNDERGRAD_RES_CSV from "./assets/undergraduate-resident.csv?raw";
+//new student jpak
+import NEW_UNDERGRAD_RES_CSV from "./assets/new-undergraduate-resident.csv?raw";
+import NEW_UNDERGRAD_NONRES_CSV from "./assets/new-undergraduate-nonresident.csv?raw";
+import NEW_GRAD_RES_CSV from "./assets/new-graduate-resident.csv?raw";
+import NEW_GRAD_NONRES_CSV from "./assets/new-graduate-nonresident.csv?raw";
+
+//continuing student jpak
+import CURR_UNDERGRAD_RES_CSV from "./assets/current-undergraduate-resident.csv?raw";
+import CURR_UNDERGRAD_NONRES_CSV from "./assets/current-undergraduate-nonresident.csv?raw";
+import CURR_GRAD_RES_CSV from "./assets/current-graduate-resident.csv?raw";
+import CURR_GRAD_NONRES_CSV from "./assets/current-graduate-nonresident.csv?raw";
+
 import ADDITIONAL_COSTS from "./assets/additional-costs.csv?raw";
 import RESIDENCE_HALLS from "./assets/residence-hall-rates.csv?raw";
 import MEAL_PLANS from "./assets/meal-plan-rates.csv?raw";
 
 export default function TuitionCalculator() {
+  const [studentStatus, setStudentStatus] = useState("new");
   const [level, setLevel] = useState("undergraduate");
   const [residency, setResidency] = useState("resident");
   const [hours, setHours] = useState(12);
@@ -111,11 +120,19 @@ export default function TuitionCalculator() {
   // Load tuition, additional-cost, residence-hall, and meal-plan CSV data.
   useEffect(() => {
     try {
+      // const csvFiles = {
+      //   "undergraduate-resident": UNDERGRAD_RES_CSV,
+      //   "undergraduate-nonresident": UNDERGRAD_NONRES_CSV,
+      //   "graduate-resident": GRAD_RES_CSV,
+      //   "graduate-nonresident": GRAD_NONRES_CSV,
+      //   "residence-hall-rates": RESIDENCE_HALLS,
+      //   "meal-plan-rates": MEAL_PLANS,
+      // };
       const csvFiles = {
-        "undergraduate-resident": UNDERGRAD_RES_CSV,
-        "undergraduate-nonresident": UNDERGRAD_NONRES_CSV,
-        "graduate-resident": GRAD_RES_CSV,
-        "graduate-nonresident": GRAD_NONRES_CSV,
+        "undergraduate-resident": studentStatus === "new" ? NEW_UNDERGRAD_RES_CSV : CURR_UNDERGRAD_RES_CSV,
+        "undergraduate-nonresident": studentStatus === "new" ? NEW_UNDERGRAD_NONRES_CSV : CURR_UNDERGRAD_NONRES_CSV,
+        "graduate-resident": studentStatus === "new" ? NEW_GRAD_RES_CSV : CURR_GRAD_RES_CSV,
+        "graduate-nonresident": studentStatus === "new" ? NEW_GRAD_NONRES_CSV : CURR_GRAD_NONRES_CSV,
         "residence-hall-rates": RESIDENCE_HALLS,
         "meal-plan-rates": MEAL_PLANS,
       };
@@ -144,7 +161,7 @@ export default function TuitionCalculator() {
     } catch (err) {
       console.error("Failed to load tuition calculator CSV files:", err);
     }
-  }, []);
+  }, [studentStatus]);
 
   // Recalculate costs whenever a selection or the CSV data changes.
   useEffect(() => {
@@ -261,6 +278,7 @@ export default function TuitionCalculator() {
     setDirectTotal(direct);
     setIndirectTotal(indirect);
   }, [
+    studentStatus,
     level,
     residency,
     hours,
@@ -308,6 +326,17 @@ export default function TuitionCalculator() {
     <div className="app-wrapper">
       <div className="calculator-wrapper">
         <form className="calculator-form" onSubmit={(e) => e.preventDefault()}>
+          <div className="form-group">
+            <label htmlFor="studentStatus">Student Status</label>
+            <select
+              id="studentStatus"
+              value={studentStatus}
+              onChange={e => setStudentStatus(e.target.value)}
+            >
+              <option value="new">New Student</option>
+              <option value="current">Current Student</option>
+            </select>
+          </div>
           <div className="form-group">
             <label htmlFor="level">Level of Study</label>
             <select
