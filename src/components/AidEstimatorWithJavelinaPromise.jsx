@@ -174,23 +174,27 @@ const AidEstimator = ({
                 </div>
                 <div className="form-group jprom-checkbox">
                     <label htmlFor="jprom">
-                        Javelina Promise+ Eligible? (<a href="https://www.tamuk.edu/javelinapromise" title="Check Eligibility" target="_blank" rel="noopener noreferrer">Check Eligibility</a>)
-                        <Tooltip text="First time in college (FTIC), transfer undergraduate students and current continuing undergraduate students who qualify for Javelina Promise will have their tuition and fees fully covered for up to 4-years.">
+                        Javelina Promise+<br />(<a href="https://www.tamuk.edu/javelinapromise" title="More details about Javelina Promise+" target="_blank" rel="noopener noreferrer">More Details</a>)
+                        <Tooltip text="First time in college (FTIC), transfer undergraduate students and current continuing undergraduate students who qualify for Javelina Promise+ will have their tuition and fees fully covered for up to 4-years.">
                             <span className="tooltip-icon">ⓘ</span>
                         </Tooltip>
                     </label>
-                    <input
-                        id='jprom'
-                        type="checkbox"
-                        checked={javelinaPromise}
-                        onChange={e => setJavelinaPromise(e.target.checked)}
-                        disabled={!eligiblePromise}
-                    />
-                    {!eligiblePromise && (
-                        <div style={{ color: "#003399", fontSize: "0.93em", marginTop: "0.4em" }}>
-                            Eligible only for undergraduate residents with 12+ hours.
-                        </div>
-                    )}
+                    <div style={{ margin: '0 auto' }}>
+                        <input
+                            id='jprom'
+                            type="checkbox"
+                            checked={javelinaPromise}
+                            onChange={e => setJavelinaPromise(e.target.checked)}
+                            disabled={!eligiblePromise}
+                        />
+                        {!eligiblePromise && (
+                            <>
+                                <div style={{ color: "#003399", fontSize: "0.93em", marginTop: "0.4em" }}>
+                                    Eligible only for undergraduate residents with 12+ hours.
+                                </div>
+                            </>
+                        )}
+                    </div>
                 </div>
             </form>
 
@@ -201,15 +205,17 @@ const AidEstimator = ({
                 <p>
                     <strong>Balance After Gift Aid:</strong> <strong>${removeDecimalAndFormat(balanceAfterGiftAid)}</strong>
                 </p>
-                <hr />
                 {javelinaPromise && (
-                    <p>
-                        <strong>Javelina Promise Applied (Tuition & Fees):</strong> -${removeDecimalAndFormat(promiseApplied)}
-                    </p>
+                    <>
+                        <hr />
+                        <p>
+                            <strong>Javelina Promise+ Applied to Tuition and Manditory Fees:</strong> -${removeDecimalAndFormat(promiseApplied)}
+                        </p>
+                        <p>
+                            <strong>Balance After Javelina Promise+:</strong> ${removeDecimalAndFormat(balanceAfterPromise)}
+                        </p>
+                    </>
                 )}
-                <p>
-                    <strong>Balance After Promise:</strong> ${removeDecimalAndFormat(balanceAfterPromise)}
-                </p>
                 <hr />
                 <p>
                     <strong>Total Estimated Student Loans:</strong> ${removeDecimalAndFormat(studentLoans)}
