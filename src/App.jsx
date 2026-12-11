@@ -18,6 +18,7 @@ import CURR_GRAD_RES_CSV from "./assets/current-graduate-resident.csv?raw";
 import CURR_GRAD_NONRES_CSV from "./assets/current-graduate-nonresident.csv?raw";
 
 import ADDITIONAL_COSTS from "./assets/additional-costs.csv?raw";
+// import ADDITIONAL_COSTS from "./assets/indirect-cost.csv?raw";
 import RESIDENCE_HALLS from "./assets/residence-hall-rates.csv?raw";
 import MEAL_PLANS from "./assets/meal-plan-rates.csv?raw";
 
@@ -25,7 +26,7 @@ export default function TuitionCalculator() {
   const [studentStatus, setStudentStatus] = useState("new");
   const [level, setLevel] = useState("undergraduate");
   const [residency, setResidency] = useState("resident");
-  const [hours, setHours] = useState(15);
+  const [hours, setHours] = useState(12);
   const [housing, setHousing] = useState("home");
   const [term, setTerm] = useState("fallspring");
 
@@ -120,14 +121,6 @@ export default function TuitionCalculator() {
   // Load tuition, additional-cost, residence-hall, and meal-plan CSV data.
   useEffect(() => {
     try {
-      // const csvFiles = {
-      //   "undergraduate-resident": UNDERGRAD_RES_CSV,
-      //   "undergraduate-nonresident": UNDERGRAD_NONRES_CSV,
-      //   "graduate-resident": GRAD_RES_CSV,
-      //   "graduate-nonresident": GRAD_NONRES_CSV,
-      //   "residence-hall-rates": RESIDENCE_HALLS,
-      //   "meal-plan-rates": MEAL_PLANS,
-      // };
       const csvFiles = {
         "undergraduate-resident": studentStatus === "new" ? NEW_UNDERGRAD_RES_CSV : CURR_UNDERGRAD_RES_CSV,
         "undergraduate-nonresident": studentStatus === "new" ? NEW_UNDERGRAD_NONRES_CSV : CURR_UNDERGRAD_NONRES_CSV,
@@ -345,7 +338,7 @@ export default function TuitionCalculator() {
               onChange={(e) => setLevel(e.target.value)}
             >
               <option value="undergraduate">Undergraduate (UG)</option>
-              <option value="graduate">Graduate (GR/DR)</option>
+              <option value="graduate">Masters/Doctoral</option>
             </select>
           </div>
 
@@ -451,7 +444,7 @@ export default function TuitionCalculator() {
 
           <div className="form-group hours-slider">
             <label htmlFor="hours">Number of Hours: {hours}
-              <Tooltip text="UG full-time is 12+hours (9+ for Graduate)">
+              <Tooltip text="UG full-time is 12+hours (9+ for Masters/Doctoral)">
                 <span className="tooltip-icon">ⓘ</span>
               </Tooltip>
             </label>
@@ -471,7 +464,7 @@ export default function TuitionCalculator() {
             Tuition & Manditory Fees
             <br />
           </div>
-          <div className="estimated-total"> 
+          <div className="estimated-total">
             <strong>${animatedCost}</strong>
           </div>
 
@@ -509,6 +502,10 @@ export default function TuitionCalculator() {
               </div>
 
               <ul>
+                {/* <li>
+                  <span>Tuition</span>
+                  <span>${removeDecimalAndFormat(Number(breakdown.tuition.tuition) + Number(breakdown.tuition["designated tuition"]))}</span>
+                </li> */}
                 {Object.entries(breakdown.tuition).map(([key, value]) => {
                   if (key === "hours") return null;
 
@@ -519,14 +516,20 @@ export default function TuitionCalculator() {
                         <span>${removeDecimalAndFormat(value)}</span>
                       </li>
                     );
+                  } else {
+                    return 
                   }
 
-                  return (
-                    <li key={key}>
-                      <span>{key.replace(/_/g, " ")}</span>
-                      <span>${removeDecimalAndFormat(value)}</span>
-                    </li>
-                  );
+                  // if (key === "tuition" || key === "designated tuition") {
+                  //   return 
+                  // }
+
+                  // return (
+                  //   <li key={key}>
+                  //     <span>{key.replace(/_/g, " ")}</span>
+                  //     <span>${removeDecimalAndFormat(value)}</span>
+                  //   </li>
+                  // );
                 })}
               </ul>
 

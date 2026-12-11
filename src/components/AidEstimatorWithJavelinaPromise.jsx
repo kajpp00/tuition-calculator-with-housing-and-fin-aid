@@ -212,8 +212,8 @@ const AidEstimator = ({
                             ${removeDecimalAndFormat(giftAid)}
                         </span>
                     </li>
-                    <li>
-                        <span><strong>Balance After Gift Aid:</strong></span>
+                    <li className="subtotals">
+                        <span>Balance After Gift Aid:</span>
                         <span>${removeDecimalAndFormat(balanceAfterGiftAid)}</span>
                     </li>
                 </ul>
@@ -241,8 +241,15 @@ const AidEstimator = ({
                     </>
                 )}
                 <hr />
+                <ul>
+                    <li className="subtotals">
+                        <span>
+
+                            Total Student Loans: ${removeDecimalAndFormat(studentLoans)}
+                        </span>
+                    </li>
+                </ul>
                 <p>
-                    <strong>Total Student Loans:</strong> ${removeDecimalAndFormat(studentLoans)}
                 </p>
                 <p className="cost-total">
                     <strong>Estimated Remaining Balance:</strong> ${removeDecimalAndFormat(balanceAfterLoans)}

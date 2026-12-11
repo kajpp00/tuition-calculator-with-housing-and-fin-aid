@@ -335,8 +335,8 @@
 .cost-column li.subtotals,
 .aid-estimator-results li.subtotals
  {
-  background: #fdf6e3;
-  color: #003399;
+  /* background: #fdf6e3;
+  color: #003399; */
   font-weight: bold;
 }
 

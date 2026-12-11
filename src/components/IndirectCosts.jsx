@@ -7,6 +7,7 @@ export default function IndirectCosts({
   indirectTotal,
   removeDecimalAndFormat,
 }) {
+  
   if (!breakdown) return null;
 
   return (
