@@ -245,12 +245,13 @@ const AidEstimator = ({
                     <li className="subtotals">
                         <span>
 
-                            Total Student Loans: ${removeDecimalAndFormat(studentLoans)}
+                            Total Student Loans:
+                        </span>
+                        <span>
+                             ${removeDecimalAndFormat(studentLoans)}
                         </span>
                     </li>
                 </ul>
-                <p>
-                </p>
                 <p className="cost-total">
                     <strong>Estimated Remaining Balance:</strong> ${removeDecimalAndFormat(balanceAfterLoans)}
                 </p>
