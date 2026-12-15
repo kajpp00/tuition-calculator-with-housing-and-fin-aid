@@ -7,7 +7,7 @@
   background: #ffffff;
   border-radius: 10px;
   box-shadow: 0 2px 16px rgba(0,51,153,0.09);
-  padding: 1rem;
+  padding: 0 1rem;
 }
 
 .aid-estimator-form {
@@ -25,7 +25,7 @@
   .aid-estimator-wrapper {
     grid-template-columns: repeat(1,1fr);
     grid-template-rows: repeat(3,auto)!important;
-    row-gap:1rem;
+    /* row-gap:1rem; */
   }
 
 .aid-estimator-form {

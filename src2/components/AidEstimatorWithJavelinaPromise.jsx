@@ -137,7 +137,7 @@ const AidEstimator = () => {
           <Tooltip text="FTIC, transfer undergraduate students and current continuing undergraduate students who qualify for Javelina Promise+ will have their tuition and fees fully covered for up to 4-years.">
             <span className="tooltip-icon">ⓘ</span>
           </Tooltip>
-          <div style={{ margin: '0 auto' }}>
+          <div>
             <input
               id="jprom"
               type="checkbox"
