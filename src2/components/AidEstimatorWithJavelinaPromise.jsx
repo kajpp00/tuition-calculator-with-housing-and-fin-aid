@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { useCalculator } from "../context/CalculatorContext";
 import Tooltip from "./Tooltip";
+import PaymentPlanCalculator from "./PaymentPlanCalculator";
 import "../assets/css/aid-estimator.css";
 
 function removeDecimalAndFormat(input) {
@@ -247,9 +248,11 @@ const AidEstimator = () => {
           <strong>Estimated Remaining Balance:</strong> ${removeDecimalAndFormat(balanceAfterLoans)}
         </p>
         <p className="note">
-          If accepting student loans, don't forget to complete the <a href="https://studentaid.gov/mpn/">Master Promissory Note (MPN)</a>
+          If accepting student loans, don't forget to complete the <a href="https://studentaid.gov/mpn/">Master Promissory Note (MPN) </a>
           and <a href="https://studentaid.gov/entrance-counseling">Entrance Counseling</a> at <a href="https://studentaid.gov/mpn/" target="_blank" rel="noopener noreferrer">studentaid.gov</a>
         </p>
+        <hr />
+        <PaymentPlanCalculator mode={"finaid"} balanceAfterLoans={balanceAfterLoans}/>
       </div>
     </div>
   );

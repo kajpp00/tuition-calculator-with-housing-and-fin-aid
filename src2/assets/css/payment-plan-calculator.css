@@ -1,13 +1,18 @@
 .payment-plan-calculator {
   background: #fff;
-  padding: 2rem 1rem;
+  padding: 1rem;
   border-radius: 10px;
   box-shadow: 0 2px 16px rgba(0,51,153,0.09);
-  margin: 2rem 0;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 2rem;
+  /* display: grid; */
+  /* grid-template-columns: 1fr 1fr; */
+  /* gap: 2rem; */
 }
+
+.payment-plan-calculator.finaid {
+  box-shadow: none;
+  padding:unset
+}
+
 
 .payment-plan-form {
   display: flex;
@@ -18,7 +23,7 @@
 .payment-plan-results {
   /* background: #f6f8fc; */
   border-radius: 9px;
-  padding: 1.5rem 1rem;
+  padding: 0 1rem;
   /* box-shadow: 0 3px 16px rgba(0, 51, 153, 0.05); */
 }
 
