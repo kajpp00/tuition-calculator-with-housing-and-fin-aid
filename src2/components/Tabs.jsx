@@ -4,7 +4,7 @@ import AidEstimator from "./AidEstimatorWithJavelinaPromise";
 import PaymentPlanCalculator from "./PaymentPlanCalculator";
 import IndirectCosts from "./IndirectCosts";
 import Tooltip from "./Tooltip";
-import "../assets/css/Tabs.css"; // Make sure this exists!
+import "../assets/css/tabs.css";
 
 const tabList = [
   { id: "attendance", title: "Cost of Attendance" },
