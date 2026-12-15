@@ -108,7 +108,7 @@ const Tabs = () => {
         {/* Financial Aid Tab */}
         {activeTab === "aid" && (
           <div className="tab-panel active">
-            <h2>TAMUK Estimated Financial Aid Offer</h2>
+            <h2>Estimated Financial Aid Offer</h2>
             <AidEstimator />
           </div>
         )}
