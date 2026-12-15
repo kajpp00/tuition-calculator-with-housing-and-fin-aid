@@ -116,7 +116,7 @@ const Tabs = () => {
         {activeTab === "plan" && (
           <div className="tab-panel active">
             <h2>Payment Plan</h2>
-            <PaymentPlanCalculator/>
+            <PaymentPlanCalculator />
           </div>
         )}
       </div>
