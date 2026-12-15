@@ -1,9 +1,11 @@
 import { useState, useEffect } from "react";
 import Papa from "papaparse";
 import "./TuitionCalculator.css";
-import AidEstimator from "./components/AidEstimatorWithJavelinaPromise";
 import Tooltip from "./Tooltip";
+import AidEstimator from "./components/AidEstimatorWithJavelinaPromise";
 import IndirectCosts from "./components/IndirectCosts";
+import PaymentPlanCalculator from "./components/PaymentPlanCalculator"
+import Tabs from "./components/Tabs"
 
 //new student jpak
 import NEW_UNDERGRAD_RES_CSV from "./assets/new-undergraduate-resident.csv?raw";
@@ -28,13 +30,14 @@ export default function TuitionCalculator() {
   const [residency, setResidency] = useState("resident");
   const [hours, setHours] = useState(12);
   const [housing, setHousing] = useState("home");
-  const [term, setTerm] = useState("fallspring");
+  const [term, setTerm] = useState("single");
 
   const [cost, setCost] = useState(null);
   const [animatedCost, setAnimatedCost] = useState(null);
   const [breakdown, setBreakdown] = useState(null);
   const [showBreakdown, setShowBreakdown] = useState(false);
   const [showAidEstimator, setShowAidEstimator] = useState(false);
+  const [showPaymentPlanCalculator, setShowPaymentPlanCalculator] = useState(false)
 
   const [tuitionData, setTuitionData] = useState({});
   const [additionalData, setAdditionalData] = useState([]);
@@ -317,6 +320,7 @@ export default function TuitionCalculator() {
 
   return (
     <div className="app-wrapper">
+
       <div className="calculator-wrapper">
         <form className="calculator-form" onSubmit={(e) => e.preventDefault()}>
           <div className="form-group">
@@ -486,9 +490,9 @@ export default function TuitionCalculator() {
           </button>
         </div>
       </div>
-
       {showBreakdown && breakdown && (
         <div className="breakdown-section">
+          <Tabs />
           <div className="cost-columns">
             {/* Direct Costs */}
             <div className="cost-column">
@@ -517,7 +521,7 @@ export default function TuitionCalculator() {
                       </li>
                     );
                   } else {
-                    return 
+                    return
                   }
 
                   // if (key === "tuition" || key === "designated tuition") {
@@ -600,6 +604,28 @@ export default function TuitionCalculator() {
               hours={hours}
               residency={residency}
               removeDecimalAndFormat={removeDecimalAndFormat}
+            />
+          )}
+
+          <button
+            type="button"
+            className="toggle-breakdown"
+            style={{
+              margin: "2rem 0 1rem 0",
+              padding: "0.7em 1.5em",
+              border: "none",
+              cursor: "pointer",
+              fontSize: "1rem"
+            }}
+            onClick={() => setShowPaymentPlanCalculator(!showPaymentPlanCalculator)}
+          >
+            {showPaymentPlanCalculator ? "Hide Payment Options" : "Not Using Financial Aid? See Available Plan Options"}
+          </button>
+          {showPaymentPlanCalculator && (
+            <PaymentPlanCalculator
+              tuitionFees={breakdown.tuition.total}
+              dormCost={breakdown.residenceHall}
+              mealCost={breakdown.mealPlan}
             />
           )}
         </div>

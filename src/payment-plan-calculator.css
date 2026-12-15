@@ -1,0 +1,85 @@
+.payment-plan-calculator {
+  background: #fff;
+  padding: 2rem 1rem;
+  border-radius: 10px;
+  box-shadow: 0 2px 16px rgba(0,51,153,0.09);
+  margin: 2rem 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+
+.payment-plan-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.payment-plan-results {
+  /* background: #f6f8fc; */
+  border-radius: 9px;
+  padding: 1.5rem 1rem;
+  /* box-shadow: 0 3px 16px rgba(0, 51, 153, 0.05); */
+}
+
+.payment-plan-calculator h3,
+.payment-plan-calculator h4 {
+  color: #003399;
+  font-weight: bold;
+  margin-bottom: 1rem;
+  letter-spacing: 0.02em;
+  text-align: left;
+}
+
+.payment-plan-calculator h3 {
+    font-size: 1.35rem;
+}
+
+.payment-plan-calculator h4 {
+    font-size: 1.2em;
+}
+
+.payment-plan-results ul {
+  list-style: none;
+  padding: 0;
+  margin-bottom: 1em;
+}
+
+.payment-plan-results li {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.3em 0;
+  border-bottom: 1px solid #f2f2f2;
+  font-size: 1rem;
+  color: #003399;
+}
+
+.payment-plan-results li .setup-fee {
+  background: #ffcc00;
+  color: #003399;
+  border-radius: 8px;
+  padding: 0.2em 0.7em;
+  margin-left: 0.5em;
+  font-weight: bold;
+}
+
+.payment-plan-results .plan-total {
+  margin-top: 1em;
+  background: #ffcc00;
+  color: #003399;
+  border-radius: 9px;
+  font-weight: bold;
+  padding: 0.45em 1em;
+  font-size: 1.11rem;
+  box-shadow: 0 1px 6px rgba(0,51,153,0.11);
+  display: flex;
+  justify-content: space-between;
+}
+
+@media (max-width: 768px) {
+  .payment-plan-calculator {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    padding: 1.2rem 0.5rem;
+  }
+}

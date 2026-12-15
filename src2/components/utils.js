@@ -1,0 +1,21 @@
+// context/utils.js
+export const normalizeHeaders = (data) =>
+  data.map((row) => {
+    const normalizedRow = {};
+    for (const key in row) {
+      normalizedRow[key.trim().toLowerCase()] =
+        typeof row[key] === "string" ? row[key].trim() : row[key];
+    }
+    return normalizedRow;
+  });
+
+export function removeDecimalAndFormat(input) {
+  const num = parseFloat(input?.toString().replace(/[$,]/g, "") || "0");
+  if (isNaN(num)) return "0";
+  return Math.trunc(num).toLocaleString();
+}
+
+export function parseCurrency(value) {
+  const numeric = parseFloat(value?.toString().replace(/[$,]/g, "") || "0");
+  return Number.isFinite(numeric) ? numeric : 0;
+}

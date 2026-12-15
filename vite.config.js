@@ -10,7 +10,7 @@ export default defineConfig({
   plugins: [react()],
   build: {
     lib: {
-      entry: resolve(__dirname, 'src/main.jsx'),
+      entry: resolve(__dirname, 'src2/main.jsx'),
       name: 'TuitionCalculator',
       fileName: () => `tuition-calculator.js`,
       formats: ['iife'],

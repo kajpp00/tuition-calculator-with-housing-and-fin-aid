@@ -248,7 +248,7 @@ const AidEstimator = ({
                             Total Student Loans:
                         </span>
                         <span>
-                             ${removeDecimalAndFormat(studentLoans)}
+                            ${removeDecimalAndFormat(studentLoans)}
                         </span>
                     </li>
                 </ul>
