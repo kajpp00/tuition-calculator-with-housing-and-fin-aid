@@ -1,7 +1,6 @@
 import React from "react";
 import "../assets/css/payment-plan-calculator.css";
 import { useCalculator } from "../context/CalculatorContext";
-import { formatCurrency } from "./utils";
 
 // const formatCurrency = amt => `$${Math.round(Number(amt)).toLocaleString()}`;
 

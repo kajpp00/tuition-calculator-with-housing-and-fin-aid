@@ -16,7 +16,7 @@ export default function TuitionCalculator() {
     residenceHalls, selectedHall, setSelectedHall,
     selectedSuite, setSelectedSuite,
     mealPlans, selectedMeal, setSelectedMeal,
-    animatedCost, breakdown, removeDecimalAndFormat,
+    animatedCost, breakdown,
     getAvailableSuites,
   } = useCalculator();
 
