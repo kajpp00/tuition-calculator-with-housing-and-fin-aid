@@ -4,7 +4,8 @@ import Papa from "papaparse";
 import {
   normalizeHeaders,
   removeDecimalAndFormat,
-  parseCurrency
+  parseCurrency,
+  formatCurrency
 } from "../components/utils";
 
 // CSV imports
@@ -47,47 +48,102 @@ export const CalculatorProvider = ({ children }) => {
   const [mealPlans, setMealPlans] = useState([]);
   const [selectedMeal, setSelectedMeal] = useState("none");
 
+  const [aidForm, setAidForm] = useState({
+    scholarships: "",
+    grantsFederal: "",
+    grantsState: "",
+    outsideScholarships: "",
+    subsidizedLoan: "",
+    unsubsidizedLoan: "",
+    javelinaPromise: false,
+  });
+
   const [payments, setPayments] = useState([]);
   const [planTotal, setPlanTotal] = useState();
   const [downPayment, setDownPayment] = useState(15);
 
+  const [paymentPlanForm, setPaymentPlanForm] = useState({
+    onCampus: "",
+    downPayment: 15,
+  });
+
   const setupFee = 30;
 
-  useEffect(() => {
+  // useEffect(() => {
 
-    if (breakdown !== null) {
+  //   if (breakdown !== null) {
 
-      const housingTotal = (breakdown.residenceHall || 0) + (breakdown.mealPlan || 0);
-      let totalOnCampus = Number(breakdown.tuition.total) + housingTotal;
-      let totalOffCampus = Number(breakdown.tuition.total)
+  //     const housingTotal = (breakdown.residenceHall || 0) + (breakdown.mealPlan || 0);
+  //     let totalOnCampus = Number(breakdown.tuition.total) + housingTotal;
+  //     let totalOffCampus = Number(breakdown.tuition.total)
 
-      if (term === "fallspring") {
-        totalOnCampus = totalOnCampus / 2;
-        totalOffCampus = totalOffCampus / 2;
-      }
+  //     if (term === "fallspring") {
+  //       totalOnCampus = totalOnCampus / 2;
+  //       totalOffCampus = totalOffCampus / 2;
+  //     }
 
-      if (housing === "dorm") {
-        const payment = totalOnCampus * 0.25;
-        setPayments([payment, payment, payment, payment]);
-      } else if (housing !== "dorm" && downPayment === 15) {
-        setPayments([
-          totalOffCampus * 0.15,
-          totalOffCampus * 0.30,
-          totalOffCampus * 0.30,
-          totalOffCampus * 0.25,
-        ]);
-      } else if (housing !== "dorm" && downPayment === 25) {
-        const payment = totalOffCampus * 0.25;
-        setPayments([payment, payment, payment, payment]);
-      }
+  //     if (housing === "dorm") {
+  //       const payment = totalOnCampus * 0.25;
+  //       setPayments([payment, payment, payment, payment]);
+  //     } else if (housing !== "dorm" && downPayment === 15) {
+  //       setPayments([
+  //         totalOffCampus * 0.15,
+  //         totalOffCampus * 0.30,
+  //         totalOffCampus * 0.30,
+  //         totalOffCampus * 0.25,
+  //       ]);
+  //     } else if (housing !== "dorm" && downPayment === 25) {
+  //       const payment = totalOffCampus * 0.25;
+  //       setPayments([payment, payment, payment, payment]);
+  //     }
 
-      housing === "dorm"
-        ? setPlanTotal(totalOnCampus + setupFee)
-        : setPlanTotal(totalOffCampus + setupFee);
+  //     housing === "dorm"
+  //       ? setPlanTotal(totalOnCampus + setupFee)
+  //       : setPlanTotal(totalOffCampus + setupFee);
+  //   }
+
+  // }, [breakdown, term, housing, downPayment, planTotal])
+useEffect(() => {
+  if (breakdown !== null) {
+    let housingTotal = (breakdown.residenceHall || 0) + (breakdown.mealPlan || 0);
+    let planBalance = Number(breakdown.tuition.total);
+
+    // For "dorm" (on-campus), add housing/meal to tuition
+    if (housing === "dorm") {
+      planBalance += housingTotal;
     }
 
-  }, [breakdown, term, housing, downPayment, planTotal])
+    // Handle single/dual terms as before
+    if (term === "fallspring") {
+      planBalance = planBalance / 2;
+    }
 
+    let paymentsArr = [];
+    let planTotalCalc = planBalance + setupFee;
+
+    // "dorm": 4 equal payments
+    if (housing === "dorm") {
+      const payment = planBalance * 0.25;
+      paymentsArr = [payment, payment, payment, payment];
+    } else {
+      // "off campus"/"home": pay with percentage selector
+      if (downPayment === 15) {
+        paymentsArr = [
+          planBalance * 0.15,
+          planBalance * 0.30,
+          planBalance * 0.30,
+          planBalance * 0.25,
+        ];
+      } else if (downPayment === 25) {
+        const payment = planBalance * 0.25;
+        paymentsArr = [payment, payment, payment, payment];
+      }
+    }
+
+    setPayments(paymentsArr);
+    setPlanTotal(planTotalCalc);
+  }
+}, [breakdown, term, housing, downPayment]);
 
   const animateValue = (start, end) => {
     let startTimestamp = null;
@@ -249,10 +305,6 @@ export const CalculatorProvider = ({ children }) => {
   };
 
 
-
-
-
-
   return (
     <CalculatorContext.Provider
       value={{
@@ -263,13 +315,18 @@ export const CalculatorProvider = ({ children }) => {
         selectedSuite, setSelectedSuite, mealPlans, selectedMeal, setSelectedMeal,
         cost, animatedCost, setAnimatedCost, breakdown, tuitionData,
         additionalData, directTotal, indirectTotal, removeDecimalAndFormat,
-        getAvailableSuites, animateValue,
+        getAvailableSuites, animateValue, formatCurrency,
+
+        aidForm,
+        setAidForm,
 
         payments,
+        setupFee,
         downPayment,
         setDownPayment,
-        setupFee,
-        planTotal
+        planTotal,
+        paymentPlanForm,
+        setPaymentPlanForm
       }}
     >
       {children}

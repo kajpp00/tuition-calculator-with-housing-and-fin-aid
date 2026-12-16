@@ -12,7 +12,7 @@ const tabList = [
   { id: "plan", title: "Payment Plan" },
 ];
 
-const Tabs = () => {
+export default function Tabs() {
   const [activeTab, setActiveTab] = useState(tabList[0].id);
 
   const {
@@ -22,7 +22,7 @@ const Tabs = () => {
     selectedHall,
     selectedSuite,
     selectedMeal,
-    removeDecimalAndFormat,
+    removeDecimalAndFormat
   } = useCalculator();
 
   if (!breakdown) return null; // Wait for calculation
@@ -123,5 +123,3 @@ const Tabs = () => {
     </div>
   );
 };
-
-export default Tabs;

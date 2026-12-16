@@ -138,7 +138,7 @@ export default function TuitionCalculator() {
                       key={meal["meal plan"]}
                       value={meal["meal plan"]}
                     >
-                      {meal["meal plan"]} - ${removeDecimalAndFormat(meal.rate)}
+                      {meal["meal plan"]}
                     </option>
                   ))}
                 </select>

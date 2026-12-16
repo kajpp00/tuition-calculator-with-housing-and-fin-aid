@@ -3,47 +3,38 @@ import { useCalculator } from "../context/CalculatorContext";
 import Tooltip from "./Tooltip";
 import PaymentPlanCalculator from "./PaymentPlanCalculator";
 import "../assets/css/aid-estimator.css";
-
-function removeDecimalAndFormat(input) {
-  const num = parseFloat(input?.toString().replace(/[$,]/g, "") || "0");
-  if (isNaN(num)) return "0";
-  return Math.trunc(num).toLocaleString();
-}
-
-const handleNumberValueChange = (setter, e) => {
-  const digitsOnly = e.target.value.replace(/\D/g, "");
-  setter(digitsOnly);
-};
-
-const AidEstimator = () => {
+export default function AidEstimator() {
   const {
     directTotal = 0,
     breakdown = {},
     level = "undergraduate",
     hours = 12,
     residency = "resident",
+    aidForm,
+    setAidForm,
+    formatCurrency
   } = useCalculator();
 
   const tuitionFeeCost = breakdown?.tuition?.total || 0;
-
+  
   // States for aid input
-  const [scholarships, setScholarships] = useState("");
-  const [grantsFederal, setGrantsFederal] = useState("");
-  const [grantsState, setGrantsState] = useState("");
-  const [outsideScholarships, setOutsideScholarships] = useState("");
-  const [subsidizedLoan, setSubsidizedLoan] = useState("");
-  const [unsubsidizedLoan, setUnsubsidizedLoan] = useState("");
-  const [javelinaPromise, setJavelinaPromise] = useState(false);
-
+  // const [scholarships, setScholarships] = useState("");
+  // const [grantsFederal, setGrantsFederal] = useState("");
+  // const [grantsState, setGrantsState] = useState("");
+  // const [outsideScholarships, setOutsideScholarships] = useState("");
+  // const [subsidizedLoan, setSubsidizedLoan] = useState("");
+  // const [unsubsidizedLoan, setUnsubsidizedLoan] = useState("");
+  // const [javelinaPromise, setJavelinaPromise] = useState(false);
+  
   // Eligibility
   const eligiblePromise =
-    level === "undergraduate" && hours >= 12 && residency === "resident";
+  level === "undergraduate" && hours >= 12 && residency === "resident";
 
   useEffect(() => {
-    if (!eligiblePromise && javelinaPromise) {
-      setJavelinaPromise(false);
+    if (!eligiblePromise && aidForm.javelinaPromise) {
+      setAidForm.setJavelinaPromise(false);
     }
-  }, [eligiblePromise, javelinaPromise]);
+  }, [eligiblePromise, aidForm.javelinaPromise, setAidForm]);
 
   const num = val => {
     const n = parseFloat(val);
@@ -51,16 +42,16 @@ const AidEstimator = () => {
   };
 
   const giftAid =
-    num(scholarships) +
-    num(grantsFederal) +
-    num(grantsState) +
-    num(outsideScholarships);
+    num(aidForm.scholarships) +
+    num(aidForm.grantsFederal) +
+    num(aidForm.grantsState) +
+    num(aidForm.outsideScholarships);
+    
+    const studentLoans = num(aidForm.subsidizedLoan) + num(aidForm.unsubsidizedLoan);
 
-  const studentLoans = num(subsidizedLoan) + num(unsubsidizedLoan);
-
-  let tuitionFeesAfterGiftAid = tuitionFeeCost - giftAid;
-  let promiseApplied = 0;
-  if (javelinaPromise && tuitionFeesAfterGiftAid > 0) {
+    let tuitionFeesAfterGiftAid = tuitionFeeCost - giftAid;
+    let promiseApplied = 0;
+    if (aidForm.javelinaPromise && tuitionFeesAfterGiftAid > 0) {
     promiseApplied = tuitionFeesAfterGiftAid;
     tuitionFeesAfterGiftAid = 0;
   }
@@ -69,10 +60,21 @@ const AidEstimator = () => {
   const balanceAfterPromise = balanceAfterGiftAid - promiseApplied;
   const balanceAfterLoans = balanceAfterPromise - studentLoans;
 
-  const handleBlur = (setter, val) => {
-    if (val === "" || isNaN(Number(val))) setter("0");
+  const handleBlur = (field, val) => {
+    if (val === "" || isNaN(Number(val))){
+      setAidForm(prev => ({
+        ...prev,
+        [field]: "0"
+      }));
+    }
   };
 
+  
+   const handleNumberValueChange = (field, setter, e) => {
+      const digitsOnly = e.target.value.replace(/\D/g, "");
+      setter(prev => ({ ...prev, [field]: digitsOnly}));
+    };
+  
   return (
     <div className="aid-estimator-wrapper">
       <form className="aid-estimator-form" onSubmit={e => e.preventDefault()}>
@@ -87,48 +89,48 @@ const AidEstimator = () => {
             min="0"
             step="100"
             inputMode="numeric"
-            value={scholarships}
-            onChange={e => handleNumberValueChange(setScholarships, e)}
-            onBlur={() => handleBlur(setScholarships, scholarships)}
+            value={aidForm.scholarships}
+            onChange={e => handleNumberValueChange("scholarships", setAidForm, e)}
+            onBlur={() => handleBlur("scholarships", aidForm.scholarships)}
           />
         </div>
         <div className="form-group">
-          <label htmlFor="outside-scholarship">Outside/Private Scholarships</label>
+          <label htmlFor="outsideScholarships">Outside/Private Scholarships</label>
           <input
-            id="outside-scholarship"
+            id="outsideScholarships"
             type="number"
             min="0"
             step="100"
             inputMode="numeric"
-            value={outsideScholarships}
-            onChange={e => handleNumberValueChange(setOutsideScholarships, e)}
-            onBlur={() => handleBlur(setOutsideScholarships, outsideScholarships)}
+            value={aidForm.outsideScholarships}
+            onChange={e => handleNumberValueChange("outsideScholarships", setAidForm, e)}
+            onBlur={() => handleBlur("outsideScholarship", aidForm.outsideScholarships)}
           />
         </div>
         <div className="form-group">
-          <label htmlFor="fed-grant">Federal Grants (i.e. PELL/SEOG)</label>
+          <label htmlFor="grantsFederal">Federal Grants (i.e. PELL/SEOG)</label>
           <input
-            id="fed-grant"
+            id="grantsFederal"
             type="number"
             min="0"
             step="100"
             inputMode="numeric"
-            value={grantsFederal}
-            onChange={e => handleNumberValueChange(setGrantsFederal, e)}
-            onBlur={() => handleBlur(setGrantsFederal, grantsFederal)}
+            value={aidForm.grantsFederal}
+            onChange={e => handleNumberValueChange("grantsFederal", setAidForm, e)}
+            onBlur={() => handleBlur("grantsFederal", aidForm.grantsFederal)}
           />
         </div>
         <div className="form-group">
-          <label htmlFor="state-grant">State Grant (i.e. TEXAS Grant)</label>
+          <label htmlFor="grantsState">State Grant (i.e. TEXAS Grant)</label>
           <input
-            id="state-grant"
+            id="grantsState"
             type="number"
             min="0"
             step="100"
             inputMode="numeric"
-            value={grantsState}
-            onChange={e => handleNumberValueChange(setGrantsState, e)}
-            onBlur={() => handleBlur(setGrantsState, grantsState)}
+            value={aidForm.grantsState}
+            onChange={e => handleNumberValueChange("grantsState", setAidForm, e)}
+            onBlur={() => handleBlur("grantsState", aidForm.grantsState)}
           />
         </div>
         <div className="form-group jprom-checkbox">
@@ -142,8 +144,11 @@ const AidEstimator = () => {
             <input
               id="jprom"
               type="checkbox"
-              checked={javelinaPromise}
-              onChange={e => setJavelinaPromise(e.target.checked)}
+              checked={aidForm.javelinaPromise}
+              onChange={e => setAidForm(prev => ({
+                ...prev, 
+                javelinaPromise: e.target.checked
+              }))}
               disabled={!eligiblePromise}
             />
           </div>
@@ -157,29 +162,29 @@ const AidEstimator = () => {
           <p>Student Loans</p>
         </div>
         <div className="form-group">
-          <label htmlFor="subsidized-loan">Subsidized Loan</label>
+          <label htmlFor="subsidizedLoan">Subsidized Loan</label>
           <input
-            id="subsidized-loan"
+            id="subsidizedLoan"
             type="number"
             min="0"
             step="100"
             inputMode="numeric"
-            value={subsidizedLoan}
-            onChange={e => handleNumberValueChange(setSubsidizedLoan, e)}
-            onBlur={() => handleBlur(setSubsidizedLoan, subsidizedLoan)}
+            value={aidForm.subsidizedLoan}
+            onChange={e => handleNumberValueChange("subsidizedLoan", setAidForm, e)}
+            onBlur={() => handleBlur("subsidizedLoan", aidForm.subsidizedLoan)}
           />
         </div>
         <div className="form-group">
-          <label htmlFor="unsubsidized-loan">Unsubsidized Loan</label>
+          <label htmlFor="unsubsidizedLoan">Unsubsidized Loan</label>
           <input
-            id="unsubsidized-loan"
+            id="unsubsidizedLoan"
             type="number"
             min="0"
             step="100"
             inputMode="numeric"
-            value={unsubsidizedLoan}
-            onChange={e => handleNumberValueChange(setUnsubsidizedLoan, e)}
-            onBlur={() => handleBlur(setUnsubsidizedLoan, unsubsidizedLoan)}
+            value={aidForm.unsubsidizedLoan}
+            onChange={e => handleNumberValueChange("unsubsidizedLoan", setAidForm, e)}
+            onBlur={() => handleBlur("unsubsidizedLoan", aidForm.unsubsidizedLoan)}
           />
         </div>
       </form>
@@ -193,7 +198,7 @@ const AidEstimator = () => {
             </strong>
             <strong>
               <span>
-                ${removeDecimalAndFormat(directTotal)}
+                {formatCurrency(directTotal)}
               </span>
             </strong>
           </li>
@@ -202,15 +207,15 @@ const AidEstimator = () => {
               Total Gift Aid:
             </span>
             <span>
-              ${removeDecimalAndFormat(giftAid)}
+              {formatCurrency(giftAid)}
             </span>
           </li>
           <li className="subtotals">
             <span>Balance After Gift Aid:</span>
-            <span>${removeDecimalAndFormat(balanceAfterGiftAid)}</span>
+            <span>{formatCurrency(balanceAfterGiftAid)}</span>
           </li>
         </ul>
-        {javelinaPromise && (
+        {aidForm.javelinaPromise && (
           <>
             <hr />
             <ul>
@@ -219,7 +224,7 @@ const AidEstimator = () => {
                   Javelina Promise+ Applied to Tuition & Fees:
                 </span>
                 <span>
-                  ${removeDecimalAndFormat(promiseApplied)}
+                  {formatCurrency(promiseApplied)}
                 </span>
               </li>
               <li className="subtotals">
@@ -227,7 +232,7 @@ const AidEstimator = () => {
                   Balance After Javelina Promise+:
                 </span>
                 <span>
-                  ${removeDecimalAndFormat(balanceAfterPromise)}
+                  {formatCurrency(balanceAfterPromise)}
                 </span>
               </li>
             </ul>
@@ -240,22 +245,20 @@ const AidEstimator = () => {
               Total Student Loans:
             </span>
             <span>
-              ${removeDecimalAndFormat(studentLoans)}
+              {formatCurrency(studentLoans)}
             </span>
           </li>
         </ul>
         <p className="cost-total">
-          <strong>Estimated Remaining Balance:</strong> ${removeDecimalAndFormat(balanceAfterLoans)}
+          <strong>Estimated Remaining Balance:</strong> {formatCurrency(balanceAfterLoans)}
         </p>
         <p className="note">
           If accepting student loans, don't forget to complete the <a href="https://studentaid.gov/mpn/">Master Promissory Note (MPN) </a>
           and <a href="https://studentaid.gov/entrance-counseling">Entrance Counseling</a> at <a href="https://studentaid.gov/mpn/" target="_blank" rel="noopener noreferrer">studentaid.gov</a>
         </p>
         <hr />
-        <PaymentPlanCalculator mode={"finaid"} balanceAfterLoans={balanceAfterLoans}/>
+        <PaymentPlanCalculator mode={"finaid"} balanceAfterLoans={balanceAfterLoans} />
       </div>
     </div>
   );
 };
-
-export default AidEstimator;

@@ -19,3 +19,5 @@ export function parseCurrency(value) {
   const numeric = parseFloat(value?.toString().replace(/[$,]/g, "") || "0");
   return Number.isFinite(numeric) ? numeric : 0;
 }
+
+export const formatCurrency = amt => `$${Math.round(Number(amt)).toLocaleString()}`;
