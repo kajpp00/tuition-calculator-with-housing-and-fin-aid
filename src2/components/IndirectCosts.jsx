@@ -3,7 +3,7 @@ import { useCalculator } from "../context/CalculatorContext";
 import Tooltip from "./Tooltip";
 
 export default function IndirectCosts() {
-  const { breakdown, housing, indirectTotal, removeDecimalAndFormat } = useCalculator();
+  const { breakdown, housing, indirectTotal, formatCurrency } = useCalculator();
 
   if (!breakdown) return null;
 
@@ -22,20 +22,20 @@ export default function IndirectCosts() {
           <li>
             <span>Food & Housing</span>
             <span>
-              ${removeDecimalAndFormat(breakdown.foodHousing)}
+              {formatCurrency(breakdown.foodHousing)}
             </span>
           </li>
         )}
         {Object.entries(breakdown.additional).map(([key, value]) => (
           <li key={key}>
             <span>{key.charAt(0).toUpperCase() + key.slice(1)}</span>
-            <span>${removeDecimalAndFormat(value)}</span>
+            <span>{formatCurrency(value)}</span>
           </li>
         ))}
       </ul>
       <div className="cost-total">
         <strong>Total Indirect Costs:</strong>
-        <span>${removeDecimalAndFormat(indirectTotal)}</span>
+        <span>{formatCurrency(indirectTotal)}</span>
       </div>
     </div>
   );

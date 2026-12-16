@@ -3,6 +3,7 @@ import { useCalculator } from "../context/CalculatorContext";
 import Tooltip from "./Tooltip";
 import PaymentPlanCalculator from "./PaymentPlanCalculator";
 import "../assets/css/aid-estimator.css";
+import { EmailCalculatorButton } from "./EmailCalculatorButton";
 export default function AidEstimator() {
   const {
     directTotal = 0,
@@ -16,15 +17,6 @@ export default function AidEstimator() {
   } = useCalculator();
 
   const tuitionFeeCost = breakdown?.tuition?.total || 0;
-
-  // States for aid input
-  // const [scholarships, setScholarships] = useState("");
-  // const [grantsFederal, setGrantsFederal] = useState("");
-  // const [grantsState, setGrantsState] = useState("");
-  // const [outsideScholarships, setOutsideScholarships] = useState("");
-  // const [subsidizedLoan, setSubsidizedLoan] = useState("");
-  // const [unsubsidizedLoan, setUnsubsidizedLoan] = useState("");
-  // const [javelinaPromise, setJavelinaPromise] = useState(false);
 
   // Eligibility
   const eligiblePromise =
@@ -257,6 +249,7 @@ export default function AidEstimator() {
         </p>
         <hr />
         <PaymentPlanCalculator mode={"finaid"} balanceAfterLoans={balanceAfterLoans} />
+        <EmailCalculatorButton />
       </div>
     </div>
   );

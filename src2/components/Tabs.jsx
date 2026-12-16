@@ -22,7 +22,7 @@ export default function Tabs() {
     selectedHall,
     selectedSuite,
     selectedMeal,
-    removeDecimalAndFormat
+    formatCurrency
   } = useCalculator();
 
   if (!breakdown) return null; // Wait for calculation
@@ -61,7 +61,7 @@ export default function Tabs() {
                       return (
                         <li className="subtotals" key={key}>
                           <span>Tuition & Fees</span>
-                          <span>${removeDecimalAndFormat(value)}</span>
+                          <span>{formatCurrency(value)}</span>
                         </li>
                       );
                     }
@@ -77,27 +77,27 @@ export default function Tabs() {
                           {selectedSuite === "2 suite" ? "2 Suite" : "4 Suite"})
                         </span>
                         <span>
-                          ${removeDecimalAndFormat(breakdown.residenceHall)}
+                          {formatCurrency(breakdown.residenceHall)}
                         </span>
                       </li>
                       {selectedMeal !== "none" && (
                         <li>
                           <span>Meal Plan - {selectedMeal}</span>
                           <span>
-                            ${removeDecimalAndFormat(breakdown.mealPlan)}
+                            {formatCurrency(breakdown.mealPlan)}
                           </span>
                         </li>
                       )}
                       <li className="subtotals">
                         <span>Housing Total (subject to change):</span>
-                        <span>${removeDecimalAndFormat(breakdown.residenceHall + breakdown.mealPlan)}</span>
+                        <span>{formatCurrency(breakdown.residenceHall + breakdown.mealPlan)}</span>
                       </li>
                     </ul>
                   </>
                 )}
                 <div className="cost-total">
                   <strong>Total Direct Costs:</strong>
-                  <span>${removeDecimalAndFormat(directTotal)}</span>
+                  <span>{formatCurrency(directTotal)}</span>
                 </div>
               </div>
               {/* Indirect Costs */}

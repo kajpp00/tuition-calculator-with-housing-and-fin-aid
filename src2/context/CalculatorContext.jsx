@@ -168,7 +168,7 @@ export const CalculatorProvider = ({ children }) => {
   // Animate the tuition-and-fees figure when it changes.
   useEffect(() => {
     if (cost !== null && cost !== "N/A") {
-      const numericCost = parseInt(cost.replace(/,/g, ""), 10);
+      const numericCost = Math.round(cost.replace(/,/g, ""), 10);
       animateValue(0, numericCost);
     } else if (cost === "N/A") {
       setAnimatedCost("N/A");

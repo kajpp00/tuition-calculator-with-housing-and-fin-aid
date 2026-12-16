@@ -69,7 +69,7 @@ export default function TuitionCalculator() {
               onChange={(e) => setResidency(e.target.value)}
             >
               <option value="resident">Resident</option>
-              <option value="nonresident">Non-Resident</option>
+              <option value="nonresident">Non-Resident (Out-of-state/International Students)</option>
             </select>
           </div>
 

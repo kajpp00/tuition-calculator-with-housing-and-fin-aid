@@ -10,7 +10,7 @@ export const normalizeHeaders = (data) =>
   });
 
 export function removeDecimalAndFormat(input) {
-  const num = parseFloat(input?.toString().replace(/[$,]/g, "") || "0");
+  const num = Math.round(input?.toString().replace(/[$,]/g, "") || "0");
   if (isNaN(num)) return "0";
   return Math.trunc(num).toLocaleString();
 }
