@@ -103,47 +103,47 @@ export const CalculatorProvider = ({ children }) => {
   //   }
 
   // }, [breakdown, term, housing, downPayment, planTotal])
-useEffect(() => {
-  if (breakdown !== null) {
-    let housingTotal = (breakdown.residenceHall || 0) + (breakdown.mealPlan || 0);
-    let planBalance = Number(breakdown.tuition.total);
+  useEffect(() => {
+    if (breakdown !== null) {
+      let housingTotal = (breakdown.residenceHall || 0) + (breakdown.mealPlan || 0);
+      let planBalance = Number(breakdown.tuition.total);
 
-    // For "dorm" (on-campus), add housing/meal to tuition
-    if (housing === "dorm") {
-      planBalance += housingTotal;
-    }
+      // For "dorm" (on-campus), add housing/meal to tuition
+      if (housing === "dorm") {
+        planBalance += housingTotal;
+      }
 
-    // Handle single/dual terms as before
-    if (term === "fallspring") {
-      planBalance = planBalance / 2;
-    }
+      // Handle single/dual terms as before
+      if (term === "fallspring") {
+        planBalance = planBalance / 2;
+      }
 
-    let paymentsArr = [];
-    let planTotalCalc = planBalance + setupFee;
+      let paymentsArr = [];
+      let planTotalCalc = planBalance + setupFee;
 
-    // "dorm": 4 equal payments
-    if (housing === "dorm") {
-      const payment = planBalance * 0.25;
-      paymentsArr = [payment, payment, payment, payment];
-    } else {
-      // "off campus"/"home": pay with percentage selector
-      if (downPayment === 15) {
-        paymentsArr = [
-          planBalance * 0.15,
-          planBalance * 0.30,
-          planBalance * 0.30,
-          planBalance * 0.25,
-        ];
-      } else if (downPayment === 25) {
+      // "dorm": 4 equal payments
+      if (housing === "dorm") {
         const payment = planBalance * 0.25;
         paymentsArr = [payment, payment, payment, payment];
+      } else {
+        // "off campus"/"home": pay with percentage selector
+        if (downPayment === 15) {
+          paymentsArr = [
+            planBalance * 0.15,
+            planBalance * 0.30,
+            planBalance * 0.30,
+            planBalance * 0.25,
+          ];
+        } else if (downPayment === 25) {
+          const payment = planBalance * 0.25;
+          paymentsArr = [payment, payment, payment, payment];
+        }
       }
-    }
 
-    setPayments(paymentsArr);
-    setPlanTotal(planTotalCalc);
-  }
-}, [breakdown, term, housing, downPayment]);
+      setPayments(paymentsArr);
+      setPlanTotal(planTotalCalc);
+    }
+  }, [breakdown, term, housing, downPayment]);
 
   const animateValue = (start, end) => {
     let startTimestamp = null;

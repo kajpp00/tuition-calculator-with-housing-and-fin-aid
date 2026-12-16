@@ -16,7 +16,7 @@ export default function AidEstimator() {
   } = useCalculator();
 
   const tuitionFeeCost = breakdown?.tuition?.total || 0;
-  
+
   // States for aid input
   // const [scholarships, setScholarships] = useState("");
   // const [grantsFederal, setGrantsFederal] = useState("");
@@ -25,10 +25,10 @@ export default function AidEstimator() {
   // const [subsidizedLoan, setSubsidizedLoan] = useState("");
   // const [unsubsidizedLoan, setUnsubsidizedLoan] = useState("");
   // const [javelinaPromise, setJavelinaPromise] = useState(false);
-  
+
   // Eligibility
   const eligiblePromise =
-  level === "undergraduate" && hours >= 12 && residency === "resident";
+    level === "undergraduate" && hours >= 12 && residency === "resident";
 
   useEffect(() => {
     if (!eligiblePromise && aidForm.javelinaPromise) {
@@ -46,12 +46,12 @@ export default function AidEstimator() {
     num(aidForm.grantsFederal) +
     num(aidForm.grantsState) +
     num(aidForm.outsideScholarships);
-    
-    const studentLoans = num(aidForm.subsidizedLoan) + num(aidForm.unsubsidizedLoan);
 
-    let tuitionFeesAfterGiftAid = tuitionFeeCost - giftAid;
-    let promiseApplied = 0;
-    if (aidForm.javelinaPromise && tuitionFeesAfterGiftAid > 0) {
+  const studentLoans = num(aidForm.subsidizedLoan) + num(aidForm.unsubsidizedLoan);
+
+  let tuitionFeesAfterGiftAid = tuitionFeeCost - giftAid;
+  let promiseApplied = 0;
+  if (aidForm.javelinaPromise && tuitionFeesAfterGiftAid > 0) {
     promiseApplied = tuitionFeesAfterGiftAid;
     tuitionFeesAfterGiftAid = 0;
   }
@@ -61,7 +61,7 @@ export default function AidEstimator() {
   const balanceAfterLoans = balanceAfterPromise - studentLoans;
 
   const handleBlur = (field, val) => {
-    if (val === "" || isNaN(Number(val))){
+    if (val === "" || isNaN(Number(val))) {
       setAidForm(prev => ({
         ...prev,
         [field]: "0"
@@ -69,12 +69,12 @@ export default function AidEstimator() {
     }
   };
 
-  
-   const handleNumberValueChange = (field, setter, e) => {
-      const digitsOnly = e.target.value.replace(/\D/g, "");
-      setter(prev => ({ ...prev, [field]: digitsOnly}));
-    };
-  
+
+  const handleNumberValueChange = (field, setter, e) => {
+    const digitsOnly = e.target.value.replace(/\D/g, "");
+    setter(prev => ({ ...prev, [field]: digitsOnly }));
+  };
+
   return (
     <div className="aid-estimator-wrapper">
       <form className="aid-estimator-form" onSubmit={e => e.preventDefault()}>
@@ -146,7 +146,7 @@ export default function AidEstimator() {
               type="checkbox"
               checked={aidForm.javelinaPromise}
               onChange={e => setAidForm(prev => ({
-                ...prev, 
+                ...prev,
                 javelinaPromise: e.target.checked
               }))}
               disabled={!eligiblePromise}
@@ -253,8 +253,7 @@ export default function AidEstimator() {
           <strong>Estimated Remaining Balance:</strong> {formatCurrency(balanceAfterLoans)}
         </p>
         <p className="note">
-          If accepting student loans, don't forget to complete the <a href="https://studentaid.gov/mpn/">Master Promissory Note (MPN) </a>
-          and <a href="https://studentaid.gov/entrance-counseling">Entrance Counseling</a> at <a href="https://studentaid.gov/mpn/" target="_blank" rel="noopener noreferrer">studentaid.gov</a>
+          If accepting student loans, don't forget to complete the <a href="https://studentaid.gov/mpn/">Master Promissory Note (MPN)</a> and <a href="https://studentaid.gov/entrance-counseling">Entrance Counseling</a> at <a href="https://studentaid.gov/mpn/" target="_blank" rel="noopener noreferrer">studentaid.gov</a>
         </p>
         <hr />
         <PaymentPlanCalculator mode={"finaid"} balanceAfterLoans={balanceAfterLoans} />

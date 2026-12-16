@@ -1,4 +1,4 @@
-import { useState} from "react";
+import { useState } from "react";
 import { useCalculator } from "../context/CalculatorContext";
 import Tooltip from "./Tooltip";
 import Tabs from "./Tabs";

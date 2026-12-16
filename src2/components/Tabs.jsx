@@ -116,7 +116,7 @@ export default function Tabs() {
         {activeTab === "plan" && (
           <div className="tab-panel active">
             <h2>Payment Plan</h2>
-            <PaymentPlanCalculator mode={"outOfPocket"}/>
+            <PaymentPlanCalculator mode={"outOfPocket"} />
           </div>
         )}
       </div>

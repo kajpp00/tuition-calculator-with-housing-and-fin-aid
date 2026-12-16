@@ -2,7 +2,7 @@
   background: #fff;
   padding: 1rem;
   border-radius: 10px;
-  box-shadow: 0 2px 16px rgba(0,51,153,0.09);
+  box-shadow: 0 2px 16px rgba(0, 51, 153, 0.09);
   /* display: grid; */
   /* grid-template-columns: 1fr 1fr; */
   /* gap: 2rem; */
@@ -11,9 +11,9 @@
 .payment-plan-calculator.finaid,
 .payment-plan-calculator.finaid .payment-plan-results {
   box-shadow: none;
-  padding:0;
+  padding: 0;
   background: unset;
-  border-radius:unset
+  border-radius: unset
 }
 
 
@@ -40,11 +40,11 @@
 }
 
 .payment-plan-calculator h3 {
-    font-size: 1.35rem;
+  font-size: 1.35rem;
 }
 
 .payment-plan-calculator h4 {
-    font-size: 1.2em;
+  font-size: 1.2em;
 }
 
 .payment-plan-results ul {
@@ -79,7 +79,7 @@
   font-weight: bold;
   padding: 0.45em 1em;
   font-size: 1.11rem;
-  box-shadow: 0 1px 6px rgba(0,51,153,0.11);
+  box-shadow: 0 1px 6px rgba(0, 51, 153, 0.11);
   display: flex;
   justify-content: space-between;
 }

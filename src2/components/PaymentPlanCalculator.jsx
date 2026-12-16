@@ -99,9 +99,12 @@ function PaymentPlanCalculator({ mode, balanceAfterLoans }) {
           <span>TOTAL FOR PLAN:</span>
           <span>{formatCurrency(planTotal)}</span>
         </div>
-        <p className="note">
+        <p>
           * Payment plans are set to be paid off by the start of the priority registration period<br />
           * Payment plans are not customizable.
+        </p>
+        <p className="note">
+          For more information about payment plans visit the <a href="https://www.tamuk.edu/finance/financial-services/student/student-payment-plans.html">Student Payment Plan Enrollment</a> website
         </p>
       </div>
     </div>
