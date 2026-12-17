@@ -122,7 +122,8 @@
   line-height: 1.15;
 }
 
-.toggle-breakdown {
+.toggle-breakdown,
+.calculator-email-btn {
   margin-top: 0.5rem;
   background-color: #0074cc;
   color: white;
@@ -131,6 +132,8 @@
   border-radius: 4px;
   cursor: pointer;
 }
+
+
 
 .breakdown {
   margin-top: 2rem;
@@ -315,7 +318,9 @@
   flex: 1;
 }
 
-.cost-heading strong {
+.cost-heading h3, 
+.aid-estimator-heading h3,
+.payment-plan-calculator h3 {
   color: #003399;
   font-size: 1.2rem;
 }

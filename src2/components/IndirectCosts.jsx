@@ -1,4 +1,4 @@
-import React from "react";
+
 import { useCalculator } from "../context/CalculatorContext";
 import Tooltip from "./Tooltip";
 
@@ -10,9 +10,7 @@ export default function IndirectCosts() {
   return (
     <div className="cost-column">
       <div className="cost-heading">
-        <p>
-          <strong>Indirect Costs</strong>
-        </p>
+        <h3>Indirect Costs</h3>
         <Tooltip text="Indirect costs are expenses incurred by you while you attend TAMUK, but not paid to TAMUK. These costs can include transportation, personal expenses, and books and supplies. Actual personal costs may vary.">
           <span className="tooltip-icon">ⓘ</span>
         </Tooltip>

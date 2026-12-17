@@ -1,5 +1,4 @@
 import React from "react";
-import "../assets/css/payment-plan-calculator.css";
 import { useCalculator } from "../context/CalculatorContext";
 
 // const formatCurrency = amt => `$${Math.round(Number(amt)).toLocaleString()}`;
@@ -64,7 +63,7 @@ function PaymentPlanCalculator({ mode, balanceAfterLoans }) {
   return (
     <div className={`payment-plan-calculator ${mode}`}>
       <div className="payment-plan-results">
-        <h4>Payment Breakdown{mode === "finaid" ? " (After Financial Aid)" : ""}</h4>
+        <h3>Payment Breakdown{mode === "finaid" ? " (After Financial Aid)" : ""}</h3>
         <div className="payment-plan-form">
           {/* For non-dorm, show payment percentage choice */}
           {housing !== "dorm" && (

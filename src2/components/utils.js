@@ -21,3 +21,9 @@ export function parseCurrency(value) {
 }
 
 export const formatCurrency = amt => `$${Math.round(Number(amt)).toLocaleString()}`;
+
+export const tabList = [
+  { id: "attendance", title: "Cost of Attendance" },
+  { id: "aid", title: "Financial Aid" },
+  { id: "plan", title: "Payment Plan" },
+];

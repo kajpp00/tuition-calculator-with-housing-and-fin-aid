@@ -1,56 +1,61 @@
-import React, { useEffect } from "react";
 import { useCalculator } from "../context/CalculatorContext";
 import Tooltip from "./Tooltip";
 import PaymentPlanCalculator from "./PaymentPlanCalculator";
-import "../assets/css/aid-estimator.css";
 import { EmailCalculatorButton } from "./EmailCalculatorButton";
 export default function AidEstimator() {
   const {
     directTotal = 0,
-    breakdown = {},
-    level = "undergraduate",
-    hours = 12,
-    residency = "resident",
+    // breakdown = {},
+    // level = "undergraduate",
+    // hours = 12,
+    // residency = "resident",
     aidForm,
     setAidForm,
-    formatCurrency
+    formatCurrency,
+    balanceAfterLoans,
+    eligiblePromise,
+    giftAid,
+    promiseApplied,
+    balanceAfterPromise,
+    balanceAfterGiftAid,
+    studentLoans
   } = useCalculator();
 
-  const tuitionFeeCost = breakdown?.tuition?.total || 0;
+  // const tuitionFeeCost = breakdown?.tuition?.total || 0;
 
-  // Eligibility
-  const eligiblePromise =
-    level === "undergraduate" && hours >= 12 && residency === "resident";
+  // // Eligibility
+  // const eligiblePromise =
+  //   level === "undergraduate" && hours >= 12 && residency === "resident";
 
-  useEffect(() => {
-    if (!eligiblePromise && aidForm.javelinaPromise) {
-      setAidForm.setJavelinaPromise(false);
-    }
-  }, [eligiblePromise, aidForm.javelinaPromise, setAidForm]);
+  // useEffect(() => {
+  //   if (!eligiblePromise && aidForm.javelinaPromise) {
+  //     setAidForm.setJavelinaPromise(false);
+  //   }
+  // }, [eligiblePromise, aidForm.javelinaPromise, setAidForm]);
 
-  const num = val => {
-    const n = parseFloat(val);
-    return isNaN(n) ? 0 : n;
-  };
+  // const num = val => {
+  //   const n = parseFloat(val);
+  //   return isNaN(n) ? 0 : n;
+  // };
 
-  const giftAid =
-    num(aidForm.scholarships) +
-    num(aidForm.grantsFederal) +
-    num(aidForm.grantsState) +
-    num(aidForm.outsideScholarships);
+  // const giftAid =
+  //   num(aidForm.scholarships) +
+  //   num(aidForm.grantsFederal) +
+  //   num(aidForm.grantsState) +
+  //   num(aidForm.outsideScholarships);
 
-  const studentLoans = num(aidForm.subsidizedLoan) + num(aidForm.unsubsidizedLoan);
+  // const studentLoans = num(aidForm.subsidizedLoan) + num(aidForm.unsubsidizedLoan);
 
-  let tuitionFeesAfterGiftAid = tuitionFeeCost - giftAid;
-  let promiseApplied = 0;
-  if (aidForm.javelinaPromise && tuitionFeesAfterGiftAid > 0) {
-    promiseApplied = tuitionFeesAfterGiftAid;
-    tuitionFeesAfterGiftAid = 0;
-  }
+  // let tuitionFeesAfterGiftAid = tuitionFeeCost - giftAid;
+  // let promiseApplied = 0;
+  // if (aidForm.javelinaPromise && tuitionFeesAfterGiftAid > 0) {
+  //   promiseApplied = tuitionFeesAfterGiftAid;
+  //   tuitionFeesAfterGiftAid = 0;
+  // }
 
-  const balanceAfterGiftAid = directTotal - giftAid;
-  const balanceAfterPromise = balanceAfterGiftAid - promiseApplied;
-  const balanceAfterLoans = balanceAfterPromise - studentLoans;
+  // const balanceAfterGiftAid = directTotal - giftAid;
+  // const balanceAfterPromise = balanceAfterGiftAid - promiseApplied;
+  // const balanceAfterLoans = balanceAfterPromise - studentLoans;
 
   const handleBlur = (field, val) => {
     if (val === "" || isNaN(Number(val))) {
@@ -71,7 +76,7 @@ export default function AidEstimator() {
     <div className="aid-estimator-wrapper">
       <form className="aid-estimator-form" onSubmit={e => e.preventDefault()}>
         <div className="aid-estimator-heading">
-          <p>Grants and Scholarships</p>
+          <h3>Grants and Scholarships</h3>
         </div>
         <div className="form-group">
           <label htmlFor="scholarships">Institutional Scholarships</label>
@@ -245,7 +250,7 @@ export default function AidEstimator() {
           <strong>Estimated Remaining Balance:</strong> {formatCurrency(balanceAfterLoans)}
         </p>
         <p className="note">
-          If accepting student loans, don't forget to complete the <a href="https://studentaid.gov/mpn/">Master Promissory Note (MPN)</a> and <a href="https://studentaid.gov/entrance-counseling">Entrance Counseling</a> at <a href="https://studentaid.gov/mpn/" target="_blank" rel="noopener noreferrer">studentaid.gov</a>
+          If accepting student loans, don't forget to complete the <a href="https://studentaid.gov/mpn/" target="_blank" rel="noopener noreferrer">Master Promissory Note (MPN)</a> and <a href="https://studentaid.gov/entrance-counseling" target="_blank" rel="noopener noreferrer">Entrance Counseling</a> at <a href="https://studentaid.gov/mpn/" target="_blank" rel="noopener noreferrer">studentaid.gov</a>
         </p>
         <hr />
         <PaymentPlanCalculator mode={"finaid"} balanceAfterLoans={balanceAfterLoans} />

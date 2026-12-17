@@ -1,6 +1,6 @@
 import { useCalculator } from "../context/CalculatorContext";
 
-function formatPaymentPlan({ payments, planTotal, formatCurrency, downPayment }) {
+function formatPaymentPlan({ payments, formatCurrency, downPayment, balanceAfterLoans }) {
     let section = `
     -----------------------------
     PAYMENT PLAN (After Finanacial Aid)
@@ -14,7 +14,7 @@ function formatPaymentPlan({ payments, planTotal, formatCurrency, downPayment })
     payments.forEach((amt, idx) => {
         section += `Payment ${idx + 1}: ${idx === 0 ? formatCurrency(amt + 30) : formatCurrency(amt)}${idx === 0 ? " (includes $30 setup fee)" : ""}\n`;
     });
-    section += `Total for Payment Plan: ${formatCurrency(planTotal)}\n`;
+    section += `Total for Payment Plan: ${formatCurrency(balanceAfterLoans + 30)}\n`;
     return section;
 }
 
@@ -93,7 +93,7 @@ function makeEmailBody({
     body += `Total Student Loans: ${formatCurrency(studentLoans)}\n`;
     body += `Estimated Remaining Balance: ${formatCurrency(balanceAfterLoans)}\n`;
 
-    body += formatPaymentPlan({ payments, planTotal, formatCurrency, downPayment });
+    body += formatPaymentPlan({ payments, planTotal, formatCurrency, downPayment,balanceAfterLoans });
 
     return encodeURIComponent(body);
 }
@@ -105,37 +105,18 @@ export function EmailCalculatorButton() {
         indirectTotal,
         removeDecimalAndFormat,
         aidForm,
+        giftAid,
+        studentLoans,
+        balanceAfterGiftAid,
+        promiseApplied,
+        balanceAfterPromise,
+        balanceAfterLoans,
         formatCurrency,
         payments,
         planTotal,
         downPayment
     } = useCalculator();
 
-    // Calculate aid estimator values here for email body
-    const num = val => {
-        const n = parseFloat(val);
-        return isNaN(n) ? 0 : n;
-    };
-
-    const tuitionFeeCost = breakdown?.tuition?.total || 0;
-    const giftAid =
-        num(aidForm.scholarships) +
-        num(aidForm.grantsFederal) +
-        num(aidForm.grantsState) +
-        num(aidForm.outsideScholarships);
-
-    const studentLoans = num(aidForm.subsidizedLoan) + num(aidForm.unsubsidizedLoan);
-
-    let tuitionFeesAfterGiftAid = tuitionFeeCost - giftAid;
-    let promiseApplied = 0;
-    if (aidForm.javelinaPromise && tuitionFeesAfterGiftAid > 0) {
-        promiseApplied = tuitionFeesAfterGiftAid;
-        tuitionFeesAfterGiftAid = 0;
-    }
-
-    const balanceAfterGiftAid = directTotal - giftAid;
-    const balanceAfterPromise = balanceAfterGiftAid - promiseApplied;
-    const balanceAfterLoans = balanceAfterPromise - studentLoans;
 
     if (!breakdown) return null;
 
@@ -162,7 +143,7 @@ export function EmailCalculatorButton() {
         <a
             href={`mailto:?subject=${subject}&body=${body}`}
             className="calculator-email-btn"
-            style={{ display: 'inline-block', margin: '1em 0', padding: '0.7em 1.2em', background: '#2196f3', color: '#fff', textDecoration: 'none', borderRadius: '4px' }}
+            style={{ display: 'inline-block', margin: '1em 0', padding: '0.7em 1.2em', textDecoration: 'none' }}
             aria-label="Email calculator results"
         >
             Email My Cost Breakdown & Aid Estimate

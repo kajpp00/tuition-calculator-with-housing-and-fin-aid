@@ -6,7 +6,8 @@
 
 .tab-btn {
   flex: 1;
-  min-width: 150px; /* or adjust as needed */
+  min-width: 150px;
+  /* or adjust as needed */
   padding: 12px 0;
   background: none;
   border: none;
@@ -38,8 +39,14 @@
 .tabs-nav {
   scroll-snap-type: x mandatory;
 }
+
 .tab-btn {
   scroll-snap-align: start;
+}
+
+.tab-btn:focus {
+  outline: 2px solid #196eb2;
+  outline-offset: 2px;
 }
 
 @media (max-width: 600px) {
@@ -47,21 +54,27 @@
     overflow-x: auto;
     flex-wrap: nowrap;
     /* Hide scrollbar for aesthetics (optional) */
-    -ms-overflow-style: none;  /* IE and Edge */
-    scrollbar-width: none;  /* Firefox */
+    -ms-overflow-style: none;
+    /* IE and Edge */
+    scrollbar-width: none;
+    /* Firefox */
   }
+
   .tabs-nav::-webkit-scrollbar {
-    display: none; /* Chrome, Safari and Opera */
+    display: none;
+    /* Chrome, Safari and Opera */
   }
 
   .tab-btn {
     flex: 0 0 auto;
-    min-width: 180px; /* Ensures buttons are wide enough to be touch targets */
+    min-width: 180px;
+    /* Ensures buttons are wide enough to be touch targets */
     border-bottom: 2px solid transparent;
     border-left: none;
     text-align: center;
     padding: 12px 0;
   }
+
   .tab-btn.active {
     border-bottom: 2px solid #196eb2;
     border-left: none;
