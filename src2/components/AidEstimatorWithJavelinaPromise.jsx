@@ -78,6 +78,31 @@ export default function AidEstimator() {
         <div className="aid-estimator-heading">
           <h3>Grants and Scholarships</h3>
         </div>
+        <div className="form-group jprom-checkbox">
+          <label htmlFor="jprom">
+            Javelina Promise+ (<a href="https://www.tamuk.edu/javelinapromise" title="More details about Javelina Promise+" target="_blank" rel="noopener noreferrer">More Details</a>)
+          </label>
+          <Tooltip text="FTIC, transfer undergraduate students and current continuing undergraduate students who qualify for Javelina Promise+ will have their tuition and fees fully covered for up to 4-years.">
+            <span className="tooltip-icon">ⓘ</span>
+          </Tooltip>
+          <div>
+            <input
+              id="jprom"
+              type="checkbox"
+              checked={aidForm.javelinaPromise}
+              onChange={e => setAidForm(prev => ({
+                ...prev,
+                javelinaPromise: e.target.checked
+              }))}
+              disabled={!eligiblePromise}
+            />
+          </div>
+          {!eligiblePromise && (
+            <span>
+              Eligible only for undergraduate residents with 12+ hours.
+            </span>
+          )}
+        </div>
         <div className="form-group">
           <label htmlFor="scholarships">Institutional Scholarships</label>
           <input
@@ -130,33 +155,8 @@ export default function AidEstimator() {
             onBlur={() => handleBlur("grantsState", aidForm.grantsState)}
           />
         </div>
-        <div className="form-group jprom-checkbox">
-          <label htmlFor="jprom">
-            Javelina Promise+ (<a href="https://www.tamuk.edu/javelinapromise" title="More details about Javelina Promise+" target="_blank" rel="noopener noreferrer">More Details</a>)
-          </label>
-          <Tooltip text="FTIC, transfer undergraduate students and current continuing undergraduate students who qualify for Javelina Promise+ will have their tuition and fees fully covered for up to 4-years.">
-            <span className="tooltip-icon">ⓘ</span>
-          </Tooltip>
-          <div>
-            <input
-              id="jprom"
-              type="checkbox"
-              checked={aidForm.javelinaPromise}
-              onChange={e => setAidForm(prev => ({
-                ...prev,
-                javelinaPromise: e.target.checked
-              }))}
-              disabled={!eligiblePromise}
-            />
-          </div>
-          {!eligiblePromise && (
-            <div style={{ color: "#003399", fontSize: "0.93em", marginTop: "0.4em" }}>
-              Eligible only for undergraduate residents with 12+ hours.
-            </div>
-          )}
-        </div>
         <div className="aid-estimator-heading">
-          <p>Student Loans</p>
+          <h3>Student Loans</h3>
         </div>
         <div className="form-group">
           <label htmlFor="subsidizedLoan">Subsidized Loan</label>

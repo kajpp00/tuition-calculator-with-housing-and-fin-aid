@@ -124,6 +124,7 @@
 
 .toggle-breakdown,
 .calculator-email-btn {
+  font-family: Arial, Helvetica, sans-serif;
   margin-top: 0.5rem;
   background-color: #0074cc;
   color: white;
@@ -131,6 +132,7 @@
   padding: 0.4rem 1rem;
   border-radius: 4px;
   cursor: pointer;
+  font-size:1rem
 }
 
 
@@ -321,7 +323,7 @@
 .cost-heading h3, 
 .aid-estimator-heading h3,
 .payment-plan-calculator h3 {
-  color: #003399;
+  /* color: #196eb2; */
   font-size: 1.2rem;
 }
 

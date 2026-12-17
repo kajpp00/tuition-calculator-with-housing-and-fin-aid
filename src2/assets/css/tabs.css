@@ -36,6 +36,12 @@
   display: block;
 }
 
+.tabs-content .tab-panel h2 {
+  margin:2rem 0;
+  color: #003399;
+  font-weight:bolder;
+}
+
 .tabs-nav {
   scroll-snap-type: x mandatory;
 }

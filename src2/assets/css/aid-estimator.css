@@ -127,16 +127,20 @@
   box-shadow: 0 1px 6px rgba(0, 51, 153, 0.11);
 }
 
-.jprom-checkbox {
+.jprom-checkbox{
   flex-direction: row !important;
   justify-content: space-between;
+  align-items: center;
+  background-color: #005daa;
+  /* border:1px solid  */
+  border-radius:4px
 }
 
-.aid-estimator-heading p {
-  padding-left: .5rem;
-  font-weight: bold;
-  color: #003399;
-  font-size: 1.2rem;
-  margin-bottom: .7rem;
-  margin-top: 2rem
+.jprom-checkbox span, .jprom-checkbox label, .jprom-checkbox a, .jprom-checkbox .tooltip-icon  {
+  color: #ffcc00;
+  font-weight:bold;
+}
+
+.jprom-checkbox a:hover {
+  opacity: .5;
 }

@@ -63,7 +63,7 @@ function PaymentPlanCalculator({ mode, balanceAfterLoans }) {
   return (
     <div className={`payment-plan-calculator ${mode}`}>
       <div className="payment-plan-results">
-        <h3>Payment Breakdown{mode === "finaid" ? " (After Financial Aid)" : ""}</h3>
+        <h3>Payment Plan Breakdown{mode === "finaid" ? " (After Financial Aid)" : " (Out of Pocket)"}</h3>
         <div className="payment-plan-form">
           {/* For non-dorm, show payment percentage choice */}
           {housing !== "dorm" && (
